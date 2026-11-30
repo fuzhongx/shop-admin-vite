@@ -12,16 +12,16 @@ export function updateUserStatus(id,status){
     return axios.post(`admin/user/${id}/update_status`,{status})
 }
 
-// 修改管理员
+// 修改
 export function updateUser(id,data){
     return axios.post(`/admin/user/${id}`,data)
 }
-// 新增管理员
+// 新增
 export function createUser(data){
     return axios.post(`/admin/user`,data)
 }
 
-// 删除管理员
+// 删除
 export function deleteUser(id){
     return axios.post(`/admin/user/${id}/delete`)
 }

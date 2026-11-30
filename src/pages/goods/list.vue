@@ -258,7 +258,6 @@ getCategoryList().then(res => Category_List.value = res)
 
 const openSelectForm=()=>{
     selectFormShow.value=!selectFormShow.value
-    console.log(selectFormShow.value);
 }
 
 
