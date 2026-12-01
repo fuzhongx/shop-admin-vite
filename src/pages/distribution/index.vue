@@ -4,10 +4,10 @@
             <el-col :span="6" :offset="0" v-for="(item, index) in agenTotal" :key="index">
                 <el-card shadow="hover">
                     <div class="flex items-center" :class="item.color">
-                        <div :class="item.color" class="w-[36px] h-[36px]  rounded-full mr-2">
-                            <!-- <el-icon size="12">
+                        <div class="iconClass bg-gray-400">
+                            <el-icon size="12">
                                 <component :is="iconList[index].name"></component>
-                            </el-icon> -->
+                            </el-icon>
                         </div>
                         <div>
                             <p>{{ item.value }}</p>
@@ -90,10 +90,10 @@
                             <p>昵称：{{ row.nickname }}</p>
                             <p>姓名：{{ row.user_info?  row.user_info.name:'' }}</p>
                             <p>电话：{{ row.phone }}</p>
-                            <p>
+                            <div>
                                 <p>开始时间：{{ row.create_time }}</p> 
                                 <p>结束时间：{{ row.update_time }}</p> 
-                            </p>
+                            </div>
                         </div>
                     </template>
                 </el-table-column>
@@ -120,7 +120,7 @@
     </div>
 </template>
 <script setup>
-import { ref,watch } from 'vue'
+import { ref } from 'vue'
 import { getAgentTotal, getAgentList } from '@/api/distribution'
 import zhCn from 'element-plus/es/locale/lang/zh-cn' // 引入中文语言包
 
@@ -218,9 +218,6 @@ const handleChangeTime = (e) => {
     selectForm.endtime=e[1]
     }
 }
-// watch((selectForm.starttime,()=>{
-//     startAndEndTime.value=[]
-// }))
 
 
 //展开按钮

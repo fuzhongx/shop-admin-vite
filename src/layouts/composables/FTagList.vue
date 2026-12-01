@@ -52,28 +52,28 @@ const {
     @apply bg-white flex justify-center items-center p-2;
 }
 
-::v-deep .el-tabs__header {
+:deep(.el-tabs__header) {
     margin: 0 !important;
     border: 0;
 }
 
-::v-deep .el-tabs__nav {
+:deep(.el-tabs__nav) {
     border: 0 !important;
 }
 
-::v-deep .el-tabs__item {
+:deep(.el-tabs__item ){
     height: 32px;
     line-height: 32px;
     @apply bg-white mx-1 rounded;
 }
 
-::v-deep .el-tabs__nav-prev {
+:deep(.el-tabs__nav-prev) {
     height: 32px !important;
     line-height: 32px;
 }
 
-::v-deep .el-tabs__nav-next,
-.el-tabs__nav-prev {
+:deep(.el-tabs__nav-next),
+:deep(.el-tabs__nav-prev) {
     height: 32px !important;
     line-height: 32px;
 }
