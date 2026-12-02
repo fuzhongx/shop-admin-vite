@@ -6,7 +6,7 @@
                 :layout="['create', 'refresh']" />
         </template>
 
-        <el-table :data="tableData" style="width: 100%" v-loading="loading" ref="multipleTableRef">
+        <el-table :data="tableData" style="width: 100%"  height="500" v-loading="loading" ref="multipleTableRef">
             <el-table-column label="优惠卷名称" width="350">
                 <template #default="{ row }">
                     <div class="border-light-50 rounded px-1" :class="row.statusText == '领取中' ? 'active' : 'inactive'">

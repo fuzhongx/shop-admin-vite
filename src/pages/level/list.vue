@@ -5,7 +5,7 @@
             <ListHeader @create="handleCreateOpen" @refresh="getData" :layout="['create', 'refresh']" />
         </template>
 
-        <el-table :data="tableData" stripe style="width: 100%" v-loading="loading">
+        <el-table :data="tableData" stripe style="width: 100%"  height="500" v-loading="loading">
             <el-table-column prop="name" label="会员等级" />
             <el-table-column prop="discount" label="折扣率" align="center" />
             <el-table-column prop="level" label="等级序号" align="center" />

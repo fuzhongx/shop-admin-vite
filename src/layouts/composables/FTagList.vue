@@ -42,7 +42,7 @@ const {
     position: fixed;
     top: 64px;
     right: 0;
-    z-index: 100;
+    z-index: 200;
     @apply bg-gray-100 flex items-center px-3;
 }
 

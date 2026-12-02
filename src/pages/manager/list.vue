@@ -21,7 +21,7 @@
             <ListHeader @create="handleCreateOpen" @refresh="getData"  :layout="['create','refresh']" />
         </template>
 
-        <el-table :data="tableData" stripe style="width: 100%" v-loading="loading">
+        <el-table :data="tableData" stripe style="width: 100%"  height="500" v-loading="loading">
             <el-table-column prop="content" label="管理员">
                 <template #default="{ row }">
                     <div class="flex items-center">

@@ -6,7 +6,7 @@
                 :layout="['create', 'refresh', 'delete']" />
         </template>
 
-        <el-table :data="tableData" stripe style="width: 100%" @selection-change="handleSelectionChange" v-loading="loading"
+        <el-table :data="tableData" stripe style="width: 100%"  height="500" @selection-change="handleSelectionChange" v-loading="loading"
             ref="multipleTableRef">
             <el-table-column type="selection"></el-table-column>
             <el-table-column prop="name" label="规格名称" />

@@ -3,9 +3,9 @@
         <el-row :gutter="20">
             <el-col :span="6" :offset="0" v-for="(item, index) in agenTotal" :key="index">
                 <el-card shadow="hover">
-                    <div class="flex items-center" :class="item.color">
-                        <div class="iconClass bg-gray-400">
-                            <el-icon size="12">
+                    <div class="flex items-center">
+                        <div :class="item.color" class="iconClass">
+                            <el-icon size="20" class="text-white">
                                 <component :is="iconList[index].name"></component>
                             </el-icon>
                         </div>
@@ -107,7 +107,7 @@
                 <el-table-column label="操作" align="center"  fixed="right"  min-width="120">
                     <template #default="{ row }">
                         <el-button class="px-0" type="primary" size="small" text
-                            @click="handleUpdateOpen(row)">推广人</el-button>
+                            @click="handleOpen(row.id)">推广人</el-button>
                         <el-button class="px-0" type="primary" size="small" text
                             @click="handleUpdateOpen(row)">推广订单</el-button>
                     </template>
@@ -117,12 +117,14 @@
             <el-pagination background layout="prev, pager, next" :total="total" class="flex 
         justify-center items-center mt-3" :current-page="currenPage" :page-size="limit" @current-change="getData" />
         </el-card>
+        <dataDrawear ref="dataDrawearRef"></dataDrawear>
     </div>
 </template>
 <script setup>
 import { ref } from 'vue'
 import { getAgentTotal, getAgentList } from '@/api/distribution'
 import zhCn from 'element-plus/es/locale/lang/zh-cn' // 引入中文语言包
+import dataDrawear from './composables/dataDrawear.vue'
 
 import { useInitTable } from '@/composables/useCommon.js'
 
@@ -226,6 +228,12 @@ const openSelectForm = () => {
     selectFormShow.value = !selectFormShow.value
 }
 
+
+const dataDrawearRef=ref(null)
+const handleOpen=(id)=>{
+    dataDrawearRef.value.open(id)
+}
+
 </script>
 <style scoped>
 .iconClass {
@@ -234,6 +242,7 @@ const openSelectForm = () => {
     align-items: center;
     width: 36px;
     height: 36px;
+    margin-right: 10px;
     border-radius: 50%;
 }
 </style>

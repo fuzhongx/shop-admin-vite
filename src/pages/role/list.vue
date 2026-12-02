@@ -5,7 +5,7 @@
             <ListHeader @create="handleCreateOpen" @refresh="getData"  :layout="['create','refresh']"  />
         </template>
 
-        <el-table :data="tableData" stripe style="width: 100%" v-loading="loading">
+        <el-table :data="tableData" stripe style="width: 100%"  height="500" v-loading="loading">
             <el-table-column prop="name" label="角色名称" />
             <el-table-column prop="desc" label="角色描述" align="center" />
             <el-table-column prop="status" label="状态" align="center">

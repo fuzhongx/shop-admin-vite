@@ -44,7 +44,7 @@
                 <ListHeader @create="handleCreateOpen" @refresh="getData" :layout="['create', 'refresh']" />
             </template>
 
-            <el-table :data="tableData" stripe style="width: 100%" v-loading="loading">
+            <el-table :data="tableData" stripe style="width: 100%"   height="500" v-loading="loading">
                 <el-table-column type="selection" width="50" />
                 <el-table-column prop="content" label="商品">
                     <template #default="{ row }">
