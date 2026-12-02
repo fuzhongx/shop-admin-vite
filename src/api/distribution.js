@@ -7,6 +7,12 @@ export function getAgentTotal() {
     return axios.get(`/admin/agent/statistics`)
 }
 
+//推广订单列表
+export function getUserAgentList(page=1,query={}) {
+    let r=queryParams(query)
+    return axios.get(`/admin/user_bill/${page}${r}`)
+}
+
 //分销推广员列表
 export function getAgentList(page=1,query={}) {
     let r=queryParams(query)
