@@ -3,28 +3,7 @@ import NotFound from "@/pages/404.vue";
 import Index from "@/pages/index.vue";
 import Login from "@/pages/login.vue";
 import Admin from "@/layouts/admin.vue";
-
-// import accessList from '@/pages/access/list.vue'
-// import categoryList from '@/pages/category/list.vue'
-// import commentList from '@/pages/comment/list.vue'
-// import couponList from '@/pages/coupon/list.vue'
-
-// import distributionIndex from '@/pages/distribution/index.vue'
-// import distributionSetting from '@/pages/distribution/setting.vue'
-
-// import imageList from '@/pages/image/list.vue'
-// import levelList from '@/pages/level/list.vue'
-// import managerList from '@/pages/manager/list.vue'
-// import noticeList from '@/pages/notice/list.vue'
-// import orderList from '@/pages/order/list.vue'
-// import roleList from '@/pages/role/list.vue'
-
-// import settingBase from '@/pages/setting/base.vue'
-// import settingBuy from '@/pages/setting/buy.vue'
-// import settingShip from '@/pages/setting/ship.vue'
-
-// import skusList from '@/pages/skus/list.vue'
-// import userList from '@/pages/user/list.vue'
+import Home from '@/pages/home.vue'
 
 
 const routes = [
@@ -35,6 +14,13 @@ const routes = [
   },
   {
     path: "/login",
+    component: Home,
+    meta: {
+      title: "登录页",
+    },
+  },
+  {
+    path: "/home",
     component: Login,
 
     meta: {
