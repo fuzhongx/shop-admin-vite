@@ -157,12 +157,11 @@ const open = (id) => {
     getData()
 }
 
-if(dialogDrawer.value=true){
-    watch(dialogDrawer,(oldValue,newValue)=>{
-    console.log(oldValue,newValue);
-    selectFormRef.value.resetFields()
-})
-}
+// if(dialogDrawer.value=true){
+//     watch(dialogDrawer,(oldValue,newValue)=>{
+//     selectFormRef.value.resetFields()
+// })
+// }
 
 
 defineExpose({

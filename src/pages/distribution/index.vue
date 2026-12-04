@@ -4,7 +4,7 @@
             <el-col :span="6" :offset="0" v-for="(item, index) in agenTotal" :key="index">
                 <el-card shadow="hover">
                     <div class="flex items-center">
-                        <div :class="item.color" class="iconClass">
+                        <div :style="{'background-color': colorList[index].color}" class="iconClass">
                             <el-icon size="20" class="text-white">
                                 <component :is="iconList[index].name"></component>
                             </el-icon>
@@ -76,7 +76,6 @@
             </el-form>
 
             <el-table :data="tableData" stripe style="width: 100%"  height="500" v-loading="loading" class="mt-5">
-                <el-table-column type="selection" width="50"/>
                 <el-table-column label="ID" prop="id" align="center" width="50" />
                 <el-table-column label="头像" align="center" width="120">
                     <template #default="{ row }">
@@ -179,6 +178,24 @@ let levelList = [
     },
 
 ]
+
+//color
+let colorList=[{
+    id:'1',
+    color:'blue'
+},
+{
+    id:'2',
+    color:'orange'
+},
+{
+    id:'3',
+    color:'green'
+},{
+    id:'4',
+    color:'indigo'
+}]
+
 
 //列表，分页，搜索,删除，修改状态
 const {
