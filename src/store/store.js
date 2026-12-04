@@ -17,7 +17,6 @@ const store = createStore({
       //用户操作权限
       ruleNmaes:'',
 
-
     }
   },
   mutations: {
@@ -25,6 +24,7 @@ const store = createStore({
     SET_USERINFO(state, user) {
       state.user = user
     },
+
 
    //菜单栏宽度
     handleAsideWidth(state){

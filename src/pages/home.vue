@@ -107,10 +107,8 @@
                     </el-form>
 
                     <div class="row-opt">
-                        <label class="remember">
-                            <input v-model="checkedRemember" type="checkbox">
-                            <span>记住我</span>
-                        </label>
+                        <el-checkbox class="remember" v-model="checkedRemember" label=""
+                         :indeterminate="false" @change="handleChangeUsername">记住我</el-checkbox>
                         <span class="help">帮助中心</span>
                     </div>
 
@@ -134,10 +132,11 @@ import { reactive, ref, onMounted, onBeforeUnmount } from "vue";
 import { useRouter } from "vue-router";
 import { useStore } from "vuex";
 import { toast } from '@/composables/util'
+import { useCookies } from "@vueuse/integrations/useCookies";
+const cookie = useCookies()
+
 
 const currentTab = ref('account')
-const account = ref('')
-const pwd = ref('')
 const showPwd = ref(false)
 const mobile = ref('')
 const smsCode = ref('')
@@ -152,12 +151,17 @@ function sendCode() {
     }, 1000)
 }
 
-
+const suFormReF = ref(null);
+const loading = ref(false)
+const router = useRouter();
+const store = useStore()
 
 const From = reactive({
-    username: "admin",
-    password: "admin",
+    username: '',
+    password: "",
 });
+
+console.log(store);
 
 const rules = {
     username: [{ required: true, message: "请输入账号", trigger: "blur" }],
@@ -166,13 +170,6 @@ const rules = {
         // { min: 6, max: 18, message: "请输入6-18位数密码", trigger: "blur" },
     ],
 };
-
-
-const suFormReF = ref(null);
-const loading = ref(false)
-const router = useRouter();
-const store = useStore()
-console.log(router)
 
 const submitForm = async () => {
     await suFormReF.value.validate((valid) => {
@@ -190,6 +187,16 @@ const submitForm = async () => {
 
     })
 };
+
+
+const handleChangeUsername=(e)=>{
+    if(e&&From.username!=''&&From.password!=''){
+        console.log('已选中');
+        store.dispatch('userPassword', From)
+    }
+    console.log(e);
+}
+
 
 //键盘回车登录
 const onKeyup = (e) => {
@@ -210,6 +217,9 @@ onBeforeUnmount(() => {
 </script>
   
 <style scoped>
+:deep(.el-input__wrapper){
+    @apply bg-gray-200;
+}
 .login-left {
     background: linear-gradient(135deg, #ff7a45 0%, #ff5a3c 45%, #d63a2b 100%);
 }
