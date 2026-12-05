@@ -108,7 +108,7 @@
                         <el-button class="px-0" type="primary" size="small" text
                             @click="handleOpen(row.id)">推广人</el-button>
                         <el-button class="px-0" type="primary" size="small" text
-                            @click="handleUpdateOpen(row)">推广订单</el-button>
+                            @click="handleUserOpen(row.id)">推广订单</el-button>
                     </template>
                 </el-table-column>
             </el-table>
@@ -116,7 +116,7 @@
             <el-pagination background layout="prev, pager, next" :total="total" class="flex 
         justify-center items-center mt-3" :current-page="currenPage" :page-size="limit" @current-change="getData" />
         </el-card>
-        <dataDrawear ref="dataDrawearRef"></dataDrawear>
+        <dataDrawear ref="dataDrawearRef" :title="title"></dataDrawear>
     </div>
 </template>
 <script setup>
@@ -247,8 +247,19 @@ const openSelectForm = () => {
 
 
 const dataDrawearRef=ref(null)
+const title=ref()
+
+const title1=ref('推广人列表')
+const title2=ref('推广订单')
+
 const handleOpen=(id)=>{
-    dataDrawearRef.value.open(id)
+    title.value='推广人列表'
+    dataDrawearRef.value.open(id,title1.value)
+}
+
+const handleUserOpen=(id)=>{
+    title.value='推广订单'
+    dataDrawearRef.value.open(id,title2.value)
 }
 
 </script>

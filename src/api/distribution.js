@@ -20,3 +20,8 @@ export function getAgentList(page=1,query={}) {
 }
 
 
+//分销设置
+export function getAgenSettingtList() {
+    return axios.get(`/admin/distribution_setting/get`)
+}
+
