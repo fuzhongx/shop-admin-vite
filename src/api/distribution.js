@@ -25,3 +25,5 @@ export function getAgenSettingtList() {
     return axios.get(`/admin/distribution_setting/get`)
 }
 
+export const UploadAgentAction='http://ceshi13.dishait.cn/admin/distribution_setting/set'
+
