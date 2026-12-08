@@ -1,13 +1,12 @@
 <template>
     <div :style="{ left: $store.state.asideWidth }" class="f-tabs">
-        <el-tabs v-model="tabsActive" type="card" style="min-width: 100px;" @tab-remove="removeTab"
-            @tab-change="changeTab">
+        <el-tabs v-model="tabsActive" type="card" style="min-width: 100px;" @tab-remove="removeTab" @tab-change="changeTab">
             <el-tab-pane v-for="item in tabsList" :key="item.path" :label="item.name" :name="item.path"
                 :closable="item.path != '/'">
             </el-tab-pane>
         </el-tabs>
         <span class="f-dra-btn">
-            <el-dropdown @command="handleClose">
+            <el-dropdown @command="handleClose" ref="dropdoenRef" trigger="contextmenu">
                 <span>
                     <el-icon>
                         <arrow-down />
@@ -26,14 +25,26 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import { useTabList } from '@/composables/useTablist';
 
-const { 
+const {
     tabsActive,
     tabsList,
     changeTab,
     removeTab,
     handleClose } = useTabList()
+
+const dropdoenRef = ref(null)
+
+function handleVisible(visible) {
+    if (!dropdoenRef.value) return
+    if (visible) {
+        dropdoenRef.value.handleClose()
+    } else {
+        dropdoenRef.value.handleOpen()
+    }
+}
 
 </script>
 <style scoped>
@@ -61,7 +72,7 @@ const {
     border: 0 !important;
 }
 
-:deep(.el-tabs__item ){
+:deep(.el-tabs__item) {
     height: 32px;
     line-height: 32px;
     @apply bg-white mx-1 rounded;

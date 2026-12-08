@@ -87,8 +87,12 @@
 
       </el-form>
     </div>
+    
+    <div class="flex justify-center">
+      <el-button  type="primary"  @click="submit">保存</el-button>
+    </div>
 
-
+  
   </el-card>
 </template>
 <script setup>
@@ -141,6 +145,10 @@ getAgenSettingtList().then(res => {
     form.brokerage_method = res.brokerage_method
     form.spread_banners = res.spread_banners
 })
+
+const submit=()=>{
+
+}
 
 </script>
 <style></style>
