@@ -28,9 +28,13 @@ service.interceptors.response.use(function (response) {
     // 对响应数据做点什么
     return response.data.data;
 }, function (error) {
-
-    // 对响应错误做点什么
-    toast(error.response.data.msg || '网络异常，请求失败', 'error', 2000)
+    if(error.response.data.errorCode&&error.response.data.errorCode==40000){
+        error.response.data.msg='只不过当前数据只有管理员能变更，暂不允许他人变更 !!'
+        toast(error.response.data.msg || '网络异常，请求失败', 'error', 3000)
+    }else{
+        // 对响应错误做点什么
+        toast(error.response.data.msg || '网络异常，请求失败', 'error', 3000)
+    }
 
     return Promise.reject(error);
 });

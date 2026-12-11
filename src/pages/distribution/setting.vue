@@ -15,17 +15,7 @@
         </el-form-item>
 
         <el-form-item label="分销海报图">
-          <el-upload v-model:file-list="fileList" name="img" :action="UploadAgentAction" 
-          :headers="{ token }" method="post" multiple
-          :data="form.spread_banners"
-          list-type="picture-card" :on-preview="handlePictureCardPreview" :on-remove="handleRemove">
-            <el-icon>
-              <Plus />
-            </el-icon>
-          </el-upload>
-          <el-dialog v-model="dialogVisible">
-            <img w-full :src="dialogImageUrl" alt="Preview Image" />
-          </el-dialog>
+       
         </el-form-item>
 
       </el-form>
@@ -98,6 +88,7 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { getAgenSettingtList, UploadAgentAction } from '@/api/distribution.js'
+
 import { getToken } from '@/composables/auto'
 
 const token = getToken()
@@ -128,10 +119,10 @@ const dialogImageUrl = ref('')
 const dialogVisible = ref(false)
 
 const handleRemove = (uploadFile, uploadFiles) => {
-  // console.log(uploadFile, uploadFiles)
+  console.log(uploadFile, uploadFiles)
 }
+
 const handlePictureCardPreview = (uploadFile) => {
-  console.log(uploadFile[0]);
   dialogImageUrl.value = uploadFile.url
   dialogVisible.value = true
 }

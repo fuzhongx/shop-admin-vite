@@ -6,7 +6,7 @@
             </el-tab-pane>
         </el-tabs>
         <span class="f-dra-btn">
-            <el-dropdown @command="handleClose" ref="dropdoenRef" trigger="contextmenu">
+            <el-dropdown @command="handleClose" ref="dropdoenRef">
                 <span>
                     <el-icon>
                         <arrow-down />

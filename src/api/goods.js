@@ -29,3 +29,7 @@ export function updateGoodsStatus(ids, status) {
     return axios.post(`/admin/goods/changestatus`, { ids,status })
 }
 
+//设置轮播图
+export function setGoodsImage(id,banners) {
+    return axios.post(`/admin/goods/banners/${id}`,{banners})
+}
