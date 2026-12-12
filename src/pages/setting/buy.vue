@@ -61,7 +61,7 @@
     <FromDrawer :title="setTitle + '配置'" ref="FromDrawerRef" @submit="submit">
 
       <!-- 支付宝支付配置 -->
-      <el-form :model="form" ref="formRef" label-width="80px" :inline="false" v-if="setTitle.value=='支付宝支付'">
+      <el-form :model="form" ref="formRef" label-width="80px" :inline="false" v-if="setTitle=='支付宝支付'">
         <el-form-item label="app_id">
           <el-input v-model="form.alipay.app_id"></el-input>
         </el-form-item>
@@ -94,8 +94,27 @@
           <el-input v-model="form.wxpay.key" ></el-input>
         </el-form-item>
         <el-form-item label="cert_client">
-          <el-input v-model="form.wxpay.cert_client" ></el-input>
-          
+          <el-upload
+            v-model:file-list="fileList"
+            class="upload-demo"
+            :action=FileUpload
+            :headers="{ token }" 
+            name="file"
+            multiple
+            :on-preview="handlePreview"
+            :on-remove="handleRemove"
+            :before-remove="beforeRemove"
+            :limit="5"
+            :on-exceed="handleExceed"
+            :on-change="handleChange"
+          >
+            <el-button type="primary">Click to upload</el-button>
+            <template #tip>
+              <div class="el-upload__tip">
+                jpg/png files with a size less than 500KB.
+              </div>
+            </template>
+          </el-upload>
         </el-form-item>
         <el-form-item label="cert_key">
           <el-input v-model="form.wxpay.cert_key"></el-input>
@@ -106,9 +125,12 @@
 </template>
 <script setup>
 import { ref, reactive } from 'vue'
-import { getSysConfig, updateSysConfig } from '@/api/sysConfig'
+import { getSysConfig, updateSysConfig,FileUpload } from '@/api/sysConfig'
 import FromDrawer from '@/components/FromDrawer.vue'
 import { toast } from '@/composables/util.js'
+import {getToken} from '@/composables/auto.js'
+
+const token=getToken()
 
 const formRef = ref(null)
 const changeLayout = ref(1)
@@ -142,24 +164,6 @@ let tableData = [
   },
 ]
 
-//强制密码复杂度
-let options = [{
-  name: '数字',
-  value: '0'
-},
-{
-  name: '小写字母',
-  value: '1'
-},
-{
-  name: '大写字母',
-  value: '2'
-},
-{
-  name: '符号',
-  value: ''
-}]
-
 const getData = () => {
   getSysConfig().then(res => {
     // 如果是 reactive，需要重新赋值所有属性
@@ -175,15 +179,6 @@ const handelSet = (row) => {
   FromDrawerRef.value.open()
 }
 
-//强制密码复杂度格式转换
-function funs(v) {
-  if (v) {
-    let r = []
-    r = v.split(',')
-    return r
-  }
-}
-
 const submit = () => {
   FromDrawerRef.value.showLoading()
   updateSysConfig(form).then(res => {
@@ -194,4 +189,41 @@ const submit = () => {
     FromDrawerRef.value.close()
   })
 }
+
+const fileList = ref([
+  {
+    name: 'element-plus-logo.svg',
+    url: 'https://element-plus.org/images/element-plus-logo.svg',
+  },
+  {
+    name: 'element-plus-logo2.svg',
+    url: 'https://element-plus.org/images/element-plus-logo.svg',
+  },
+])
+
+const handleRemove = (file, uploadFiles) => {
+  console.log(file, uploadFiles)
+}
+const handlePreview= (uploadFile) => {
+  console.log(uploadFile)
+}
+const handleExceed= (files, uploadFiles) => {
+  ElMessage.warning(
+    `The limit is 3, you selected ${files.length} files this time, add up to ${
+      files.length + uploadFiles.length
+    } totally`
+  )
+}
+const handleChange= (uploadFile, uploadFiles) => {
+  fileList.value = fileList.value.slice(-3)
+}
+const beforeRemove = (uploadFile, uploadFiles) => {
+  return ElMessageBox.confirm(
+    `Cancel the transfer of ${uploadFile.name} ?`
+  ).then(
+    () => true,
+    () => false
+  )
+}
+
 </script>
