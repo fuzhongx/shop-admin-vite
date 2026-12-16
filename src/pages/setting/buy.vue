@@ -61,7 +61,7 @@
     <FromDrawer :title="setTitle + '配置'" ref="FromDrawerRef" @submit="submit">
 
       <!-- 支付宝支付配置 -->
-      <el-form :model="form" ref="formRef" label-width="80px" :inline="false" v-if="setTitle=='支付宝支付'">
+      <el-form :model="form" ref="formRef" label-width="80px" :inline="false" v-if="setTitle == '支付宝支付'">
         <el-form-item label="app_id">
           <el-input v-model="form.alipay.app_id"></el-input>
         </el-form-item>
@@ -79,45 +79,25 @@
           <el-input v-model="form.alipay.app_id"></el-input>
         </el-form-item>
         <el-form-item label="小程序APPID">
-          <el-input v-model="form.wxpay.miniapp_id" ></el-input>
+          <el-input v-model="form.wxpay.miniapp_id"></el-input>
         </el-form-item>
         <el-form-item label="小程序secret">
-          <el-input v-model="form.wxpay.secret" ></el-input>
+          <el-input v-model="form.wxpay.secret"></el-input>
         </el-form-item>
         <el-form-item label="appid">
-          <el-input v-model="form.wxpay.appid" ></el-input>
+          <el-input v-model="form.wxpay.appid"></el-input>
         </el-form-item>
         <el-form-item label="商户号">
-          <el-input v-model="form.wxpay.mch_id" ></el-input>
+          <el-input v-model="form.wxpay.mch_id"></el-input>
         </el-form-item>
         <el-form-item label="API秘钥">
-          <el-input v-model="form.wxpay.key" ></el-input>
+          <el-input v-model="form.wxpay.key"></el-input>
         </el-form-item>
         <el-form-item label="cert_client">
-          <el-upload
-            v-model:file-list="fileList"
-            class="upload-demo"
-            :action=FileUpload
-            :headers="{ token }" 
-            name="file"
-            multiple
-            :on-preview="handlePreview"
-            :on-remove="handleRemove"
-            :before-remove="beforeRemove"
-            :limit="5"
-            :on-exceed="handleExceed"
-            :on-change="handleChange"
-          >
-            <el-button type="primary">Click to upload</el-button>
-            <template #tip>
-              <div class="el-upload__tip">
-                jpg/png files with a size less than 500KB.
-              </div>
-            </template>
-          </el-upload>
+          <UploadFile :modelValue="form.wxpay.cert_client"  @success="handleUploadFile"/>
         </el-form-item>
         <el-form-item label="cert_key">
-          <el-input v-model="form.wxpay.cert_key"></el-input>
+          <UploadFile :modelValue="form.wxpay.cert_key"  @success="handleUploadFile"/>
         </el-form-item>
       </el-form>
     </FromDrawer>
@@ -125,12 +105,11 @@
 </template>
 <script setup>
 import { ref, reactive } from 'vue'
-import { getSysConfig, updateSysConfig,FileUpload } from '@/api/sysConfig'
+import { getSysConfig, updateSysConfig, FileUpload } from '@/api/sysConfig'
 import FromDrawer from '@/components/FromDrawer.vue'
+import UploadFile from '@/components/UploadFile.vue'
 import { toast } from '@/composables/util.js'
-import {getToken} from '@/composables/auto.js'
 
-const token=getToken()
 
 const formRef = ref(null)
 const changeLayout = ref(1)
@@ -179,7 +158,16 @@ const handelSet = (row) => {
   FromDrawerRef.value.open()
 }
 
+
+const cert_key=ref()
+const handleUploadFile=(a,b, c)=>{
+   console.log(a );
+   console.log(b.name);
+   console.log(c);
+}
+
 const submit = () => {
+  handleUploadFile()
   FromDrawerRef.value.showLoading()
   updateSysConfig(form).then(res => {
     toast('修改成功')
@@ -188,42 +176,6 @@ const submit = () => {
     FromDrawerRef.value.hideLoading()
     FromDrawerRef.value.close()
   })
-}
-
-const fileList = ref([
-  {
-    name: 'element-plus-logo.svg',
-    url: 'https://element-plus.org/images/element-plus-logo.svg',
-  },
-  {
-    name: 'element-plus-logo2.svg',
-    url: 'https://element-plus.org/images/element-plus-logo.svg',
-  },
-])
-
-const handleRemove = (file, uploadFiles) => {
-  console.log(file, uploadFiles)
-}
-const handlePreview= (uploadFile) => {
-  console.log(uploadFile)
-}
-const handleExceed= (files, uploadFiles) => {
-  ElMessage.warning(
-    `The limit is 3, you selected ${files.length} files this time, add up to ${
-      files.length + uploadFiles.length
-    } totally`
-  )
-}
-const handleChange= (uploadFile, uploadFiles) => {
-  fileList.value = fileList.value.slice(-3)
-}
-const beforeRemove = (uploadFile, uploadFiles) => {
-  return ElMessageBox.confirm(
-    `Cancel the transfer of ${uploadFile.name} ?`
-  ).then(
-    () => true,
-    () => false
-  )
 }
 
 </script>

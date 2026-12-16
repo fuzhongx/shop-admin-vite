@@ -32,7 +32,7 @@
       </div>
       <el-drawer title="上传图片" v-model="drawer" direction="rtl" size="30%"
         @click="handleOpenDrawer" >
-        <UploadFile :data="{image_class_id}" @success="UploadSuccess"/>
+        <UploadImage :data="{image_class_id}" @success="UploadSuccess"/>
       </el-drawer>
       
    </el-main>
@@ -47,7 +47,7 @@ import {
 
 import { showPrompt, toast } from '@/composables/util.js'
 
-import UploadFile from '@/components/UploadFile.vue';
+import UploadImage from '@/components/UploadImage.vue';
 
 import { useRoute } from 'vue-router';
 
