@@ -5,7 +5,7 @@
         <el-tab-pane :label="item.name" :name="item.key" v-for="(item, index) in tabBars" :key="index"
           @click="() => changeLayout = item.key"></el-tab-pane>
       </el-tabs>
-      <!-- 注册与访问 -->
+      <!-- 支付设置 -->
       <template v-if="changeLayout == 1">
         <el-card shadow="never">
           <template #header>
@@ -29,32 +29,38 @@
         </el-card>
       </template>
 
-      <!-- 上传设置 -->
+      <!-- 购物设置 -->
       <template v-if="changeLayout == 2">
         <el-form :model="form" ref="formRef" label-width="150px">
-          <el-form-item label="默认上传方式" label-width="230px">
-            <el-radio v-model="form.upload_method" value="oss">阿里oss</el-radio>
-          </el-form-item>
-          <el-form-item>
-            <el-form :model="form.upload_config" label-width="80px">
-              <el-form-item label="Bucket">
-                <el-input v-model="form.upload_config.Bucket"></el-input>
+
+              <el-form-item label="未支付订单">
+                <el-input-number controls-position="right"
+                v-model="form.close_order_minute" size="normal" :min="0" :max="10000" :step="1" :controls="true">
+                  <template #append>分钟后自动关闭</template>
+                </el-input-number>
+                <p style="width: 100%;"></p>
+                <p class=" text-xs text-gray-300">订单下单未付款，n分钟后自动关闭，设置为0不自动关闭</p>
               </el-form-item>
-              <el-form-item label="ACCESS_KEY">
-                <el-input v-model="form.upload_config.ACCESS_KEY"></el-input>
+
+              <el-form-item label="已发货订单">
+                <el-input v-model="form.auto_received_day" style="width: 30%;">
+                  <template #append>天内自动确认收货</template></el-input>
+                <p style="width: 100%;"></p>
+                <p class=" text-xs text-gray-300">如果在期间内为未确定收货，系统自动完成收货，设置0不自动收货</p>
               </el-form-item>
-              <el-form-item label="SECRET_KEY">
-                <el-input v-model="form.upload_config.SECRET_KEY"></el-input>
-              </el-form-item>
-              <el-form-item label="空间域名">
-                <el-input v-model="form.upload_config.http" style="position: relative;">
-                  <template #prefix>http</template>
+
+              <el-form-item label="已完成订单">
+                <el-input v-model="form.after_sale_day" style="width: 30%;">
+                <template #append>天内允许需售后</template>
                 </el-input>
-                <span class="text-gray-400 w-[200px] px-1 text-xs" style="position: absolute; left:100%;">
-                  请补全https://或http://</span>
+                <p style="width: 100%;"></p>
+                <p class=" text-xs text-gray-300">订单完成后，用户在n天内可发起售后申请，设置0不允许售后申请</p>
               </el-form-item>
-            </el-form>
-          </el-form-item>
+
+              <el-form-item>
+                <el-button type="primary">保存</el-button>
+              </el-form-item>
+
         </el-form>
       </template>
     </el-card>
@@ -94,10 +100,40 @@
           <el-input v-model="form.wxpay.key"></el-input>
         </el-form-item>
         <el-form-item label="cert_client">
-          <UploadFile :modelValue="form.wxpay.cert_client"  @success="handleUploadFile"/>
+          <el-upload 
+           class="upload-demo"
+           accept=".pem" 
+           :action=FileUpload 
+           :headers="{ token }"
+           multiple 
+           :on-success="uploadClientSuccess" 
+           :on-error="UploadError">
+            <el-button type="primary">点击上传文件</el-button>
+            <template #tip>
+              <p class="text-red-500 mt-2">{{  form.wxpay.cert_client?  form.wxpay.cert_client : '未配置文件' }}</p>
+              <div class="el-upload__tip">
+                示例：Desktop\apiclient_cert.pem
+              </div>
+            </template>
+          </el-upload>
         </el-form-item>
         <el-form-item label="cert_key">
-          <UploadFile :modelValue="form.wxpay.cert_key"  @success="handleUploadFile"/>
+          <el-upload 
+           class="upload-demo"
+           accept=".pem" 
+           :action=FileUpload 
+           :headers="{ token }"
+           multiple 
+           :on-success="uploadKeySuccess" 
+           :on-error="UploadError">
+            <el-button type="primary">点击上传文件</el-button>
+            <template #tip>
+              <p class="text-red-500 mt-2">{{  form.wxpay.cert_key?  form.wxpay.cert_key : '未配置文件' }}</p>
+              <div class="el-upload__tip">
+                示例：Desktop\apiclient_cert.pem
+              </div>
+            </template>
+          </el-upload>
         </el-form-item>
       </el-form>
     </FromDrawer>
@@ -109,6 +145,9 @@ import { getSysConfig, updateSysConfig, FileUpload } from '@/api/sysConfig'
 import FromDrawer from '@/components/FromDrawer.vue'
 import UploadFile from '@/components/UploadFile.vue'
 import { toast } from '@/composables/util.js'
+import { getToken } from '@/composables/auto.js'
+
+const token=getToken()
 
 
 const formRef = ref(null)
@@ -158,16 +197,20 @@ const handelSet = (row) => {
   FromDrawerRef.value.open()
 }
 
+const uploadClientSuccess = (respose, uploadFile, uploadFiles) => {
+  form.wxpay.cert_client = respose.data
+}
 
-const cert_key=ref()
-const handleUploadFile=(a,b, c)=>{
-   console.log(a );
-   console.log(b.name);
-   console.log(c);
+const uploadKeySuccess = (respose, uploadFile, uploadFiles) => {
+  form.wxpay.cert_key = respose.data
+}
+
+
+const UploadError = (respose, uploadFile, uploadFiles) => {
+
 }
 
 const submit = () => {
-  handleUploadFile()
   FromDrawerRef.value.showLoading()
   updateSysConfig(form).then(res => {
     toast('修改成功')

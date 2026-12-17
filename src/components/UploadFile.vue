@@ -1,6 +1,5 @@
 <template>
   <el-upload 
-  v-model:file-list="fileList" 
   class="upload-demo" 
   accept=".pem" 
   :action=FileUpload 
@@ -37,24 +36,11 @@ defineProps({
   }
 })
 
-const fileList = ref([
-  {
-    name: 'element-plus-logo.svg',
-    url: 'https://element-plus.org/images/element-plus-logo.svg',
-  },
-  {
-    name: 'element-plus-logo2.svg',
-    url: 'https://element-plus.org/images/element-plus-logo.svg',
-  },
-])
-
-
 const emit = defineEmits(['success'])
 
 const UploadSuccess = (response, uploadFile, uploadFiles) => {
   toast('上传成功')
   emit('success', response, uploadFile, uploadFiles)
-  fileList.value.push(uploadFile)
 }
 const UploadError = (error, uploadFile, uploadFiles) => {
   const msg = JSON.parse(error.message).msg
