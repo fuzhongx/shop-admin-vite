@@ -8,12 +8,12 @@
             <template #header>
                 <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData">
                     <el-row :gutter="20" class="items-center">
-                        <el-col :span="8" :offset="0">
-                            <el-form-item label="关键字">
+                        <el-col :span="6" :offset="0">
+                            <el-form-item label="商品名称">
                                 <el-input v-model="selectForm.title" placeholder="商品名称" clearable></el-input>
                             </el-form-item>
                         </el-col>
-                        <el-col :span="8" :offset="0" class="flex items-center" v-if="selectFormShow">
+                        <el-col :span="6" :offset="0" class="flex items-center" v-if="selectFormShow">
                             <el-form-item label="关键字" class="text-black">
                                 <el-select v-model="selectForm.category_id" placeholder="请选择商品分类" clearable filterable>
                                     <el-option v-for="item in Category_List" :key="item.id" :label="item.name"

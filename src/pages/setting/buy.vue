@@ -23,7 +23,7 @@
               </div>
             </div>
             <div>
-              <el-button type="primary" text size="small" @click="handelSet(item)">配置</el-button>
+              <el-button type="primary" text  @click="handelSet(item)">配置</el-button>
             </div>
           </div>
         </el-card>
@@ -35,7 +35,7 @@
 
               <el-form-item label="未支付订单">
                 <el-input-number controls-position="right"
-                v-model="form.close_order_minute" size="normal" :min="0" :max="10000" :step="1" :controls="true">
+                v-model="form.close_order_minute"  :min="0" :max="10000" :step="1" :controls="true">
                   <template #append>分钟后自动关闭</template>
                 </el-input-number>
                 <p style="width: 100%;"></p>
@@ -58,7 +58,7 @@
               </el-form-item>
 
               <el-form-item>
-                <el-button type="primary">保存</el-button>
+                <el-button type="primary" @click="submit"  v-loading="loading">保存</el-button>
               </el-form-item>
 
         </el-form>
@@ -148,6 +148,8 @@ import { toast } from '@/composables/util.js'
 import { getToken } from '@/composables/auto.js'
 
 const token=getToken()
+
+const loading=ref(false)
 
 
 const formRef = ref(null)
