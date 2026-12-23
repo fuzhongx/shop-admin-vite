@@ -55,6 +55,8 @@ function handleVisible(visible) {
     right: 0;
     z-index: 200;
     @apply bg-gray-100 flex items-center px-3;
+    /* padding-left: 16px !important;
+    padding-right: 16px !important; */
 }
 
 .f-dra-btn {

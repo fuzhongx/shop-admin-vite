@@ -7,7 +7,7 @@
                         订单统计
                     </span>
                     <span class="flex justify-center items-center text-sm">
-                        <el-check-tag :checked="item.type == checked" type="primary" @change="onChange(item)"
+                        <el-check-tag :checked="item.type == checked" type="primary"  @change="onChange(item)"
                             v-for="(item, index) in typeList" :key="index" class="text-sm ml-2">
                             {{ item.title }}
                         </el-check-tag>

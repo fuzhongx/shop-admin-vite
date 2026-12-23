@@ -1,7 +1,7 @@
 <template>
     <div>
         <el-row :gutter="20">
-            <el-col :span="6" :offset="0" v-for="(item, index) in agenTotal" :key="index">
+            <el-col :lg="6" :md="6" :offset="0" v-for="(item, index) in agenTotal" :key="index">
                 <el-card shadow="hover">
                     <div class="flex items-center">
                         <div :style="{'background-color': colorList[index].color}" class="iconClass">
@@ -21,7 +21,7 @@
         <el-card shadow="never" class="mt-5">
             <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData">
                 <el-row :gutter="20" class="items-center">
-                    <el-col :span="8" :offset="0">
+                    <el-col :lg="7" :md="6" :offset="0">
                         <el-form-item label="时间段">
                             <el-radio-group v-model="selectForm.type" size="">
                                 <el-radio-button :value="item.key" v-for="item in timeTabs" :key="item.key"
@@ -29,12 +29,12 @@
                             </el-radio-group>
                         </el-form-item>
                     </el-col>
-                    <el-col :span="6" :offset="0">
+                    <el-col  :lg="6" :md="6" :offset="0">
                         <el-form-item label="关键字">
                             <el-input v-model="selectForm.keyword" placeholder="手机号/邮箱/用户.." clearable></el-input>
                         </el-form-item>
                     </el-col>
-                    <el-col :span="10" :offset="0" class="flex items-center" v-if="selectFormShow">
+                    <el-col  :lg="10" :md="6" :offset="0" class="flex items-center" v-if="selectFormShow">
                         <el-form-item label="时间段">
                             <el-config-provider :locale="zhCn">
                                 <el-date-picker 
@@ -50,7 +50,7 @@
                         </el-form-item>
                     </el-col>
 
-                    <el-col :span="6" :offset="0" v-if="selectFormShow">
+                    <el-col  :lg="6" :md="6" v-if="selectFormShow">
                         <el-form-item label="用户类型">
                             <el-select v-model="selectForm.level"  clearable filterable>
                                 <el-option v-for="item in levelList" :key="item.id" :label="item.value" :value="item.id">
@@ -59,7 +59,7 @@
                         </el-form-item>
                     </el-col>
 
-                    <el-col :span="6" :offset="0">
+                    <el-col  :lg="6" :md="6" :offset="0">
                         <div class="flex justify-end h-[50px]">
                             <el-button type="primary" @click="getData">搜索</el-button>
                             <el-button @click="resetForm">重置</el-button>

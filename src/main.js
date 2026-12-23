@@ -18,6 +18,7 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 
 import 'nprogress/nprogress.css'
 
+//登录判断
 import '@/perimission'
 
 import 'virtual:windi.css'

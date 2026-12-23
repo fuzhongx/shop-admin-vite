@@ -5,35 +5,46 @@
         <b>订单详情</b>
         </template>
        <el-form label-width="80px">
+
         <el-form-item label="订单号">
            {{ OrderDetailDate.no }}
         </el-form-item>
+
         <el-form-item label="付款方式">
            {{ OrderDetailDate.payment_method=='alipay'? '支付宝支付' : '微信支付'}}
         </el-form-item>
+
         <el-form-item label="付款时间">
             {{ paid_time}}
         </el-form-item>
+
         <el-form-item label="创建时间">
             {{ OrderDetailDate.create_time}}
         </el-form-item>
+
        </el-form>
      </el-card>
 
-     <el-card shadow="never" class="mb-2">
+     <el-card shadow="never" class="mb-2" v-if="OrderDetailDate.ship_data">
         <template #header>
         <b>发货信息</b>
         </template>
+
        <el-form label-width="80px">
         <el-form-item label="物流公司">
            {{ OrderDetailDate.ship_data?.express_company }}
         </el-form-item>
+
         <el-form-item label="物流单号">
-            {{ OrderDetailDate.ship_data?.express_no }}
+            {{ OrderDetailDate.ship_data?.express_no }} 
+            <el-button class="ml-2" type="primary" size="small" text 
+            @click="handleGetShipInfo(OrderDetailDate.id)" :loading="loading">物流信息</el-button>
         </el-form-item>
+
         <el-form-item label="发货时间">
             {{ ship_time }}
         </el-form-item>
+
        </el-form>
      </el-card>
 
@@ -42,6 +53,7 @@
         <b>商品信息</b>
         </template>
         <el-form label-width="80px">
+
        <el-form-item  label-width="0px">
         <div class="goodsLayout">
         <div v-for="(item,index) in OrderDetailDate.order_items">
@@ -61,34 +73,40 @@
         </div>
        </div>
         </el-form-item>
+
         <el-form-item label="成交价：">
             <p class="text-red-500">
                 ￥{{ OrderDetailDate.total_price }} 
                 <span class="text-gray-400">元</span>
             </p>
         </el-form-item>
+
        </el-form>
      </el-card>
      
-     <el-card shadow="never" class="mb-2">
+     <el-card shadow="never" class="mb-2" v-if="OrderDetailDate.address">
         <template #header>
         <b>收货信息</b>
         </template>
+
        <el-form label-width="80px">
         <el-form-item label="收货人">
            {{ OrderDetailDate.address.name }}
         </el-form-item>
+
         <el-form-item label="联系方式">
             {{ OrderDetailDate.address.phone }}
         </el-form-item>
+
         <el-form-item label="收货地址">
             {{ OrderDetailDate.address.province }}  {{ OrderDetailDate.address.city }}  {{ OrderDetailDate.address.district }}
             {{ OrderDetailDate.address.address }}
         </el-form-item>
+
        </el-form>
      </el-card>
 
-     <el-card shadow="never" class="mb-2">
+     <el-card shadow="never" class="mb-2" v-if="OrderDetailDate.refund_status !='pending'">
         <template #header>
         <b>退款信息</b>
         <el-tag  size="small" :type="typeList" effect="dark" style="float: right;">{{ refund_status }}</el-tag>
@@ -99,7 +117,8 @@
         </el-form-item>
        </el-form>   
      </el-card>
-     
+
+     <GetShipInfoDrawer ref="ShipInfoDrawerRef"></GetShipInfoDrawer>
     </el-drawer>
     
 </template>
@@ -108,7 +127,10 @@
 import {ref,computed} from 'vue'
 import { useDateFormat } from '@vueuse/core'
 
+import GetShipInfoDrawer from './GetShipInfoDrawer.vue';
+
 const dialogVaildate=ref(false)
+const loading=ref(false)
 
 const open=()=>dialogVaildate.value=true
 const close=()=>dialogVaildate.value=false
@@ -156,6 +178,13 @@ const typeList=computed(()=>{
     }
     return  props.OrderDetailDate.refund_status? opt[props.OrderDetailDate.refund_status]:''
 })
+
+const ShipInfoDrawerRef=ref(null)
+const handleGetShipInfo=(id)=>{
+    loading.value=true
+    ShipInfoDrawerRef.value.open(id).finally(()=>loading.value=false)
+}
+
 
 
 defineExpose({

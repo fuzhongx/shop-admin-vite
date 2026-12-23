@@ -5,7 +5,7 @@
                 <div class="f-subTitle flex justify-center items-center">
                     <span>{{ title }}</span>
                     <span>
-                        <el-tag type='warning' effect="plain">
+                        <el-tag type='warning' effect="plain" >
                             {{ tip }}
                         </el-tag>
                     </span>

@@ -4,6 +4,7 @@ import Index from "@/pages/index.vue";
 import Login from "@/pages/login.vue";
 import Admin from "@/layouts/admin.vue";
 import Home from '@/pages/home.vue'
+import LoginHome from '@/pages/loginHome.vue'
 
 
 const routes = [
@@ -14,15 +15,14 @@ const routes = [
   },
   {
     path: "/login",
-    component: Home,
+    component: Login,
     meta: {
       title: "登录页",
     },
   },
   {
     path: "/home",
-    component: Login,
-
+    component: Home,
     meta: {
       title: "登录页",
     },

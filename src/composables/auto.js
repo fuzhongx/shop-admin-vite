@@ -1,6 +1,6 @@
 import { useCookies } from "@vueuse/integrations/useCookies";
 
-const TokenKey = 'admin-token'
+const TokenKey = 'adminToken'
 const cookie = useCookies()
 
 //设置token

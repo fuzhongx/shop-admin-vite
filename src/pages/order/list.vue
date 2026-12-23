@@ -125,9 +125,9 @@
                 <el-table-column label="操作" align="center">
                     <template #default="{ row }">
                     <el-button  type="primary" text @click="openOrderDetail(row) ">订单详情</el-button>
-                    <el-button  v-if="selectForm.tab=='noship'" type="primary" text @click="">订单发货</el-button>
-                    <el-button  v-if="selectForm.tab=='refunding'" type="primary" text @click="">同意退款</el-button>
-                    <el-button  v-if="selectForm.tab=='refunding'" type="primary" text @click="">拒绝退款</el-button>
+                    <el-button  v-if="selectForm.tab=='noship'" type="primary" text @click="handleShipMent(row.id)">订单发货</el-button>
+                    <el-button  v-if="selectForm.tab=='refunding'" type="primary" text @click="handleRefund(row.id,1)">同意退款</el-button>
+                    <el-button  v-if="selectForm.tab=='refunding'" type="primary" text @click="handleRefund(row.id,0)">拒绝退款</el-button>
                     </template>
                 </el-table-column>
             </el-table>
@@ -139,6 +139,7 @@
 
         <ExportExcel ref="ExportExcelRef" :tabBars="tabBars"></ExportExcel>
         <OrderDetailDrawer ref="OrderDetailDrawerRef" :OrderDetailDate="OrderDetailDate" />
+        <shipMentDrawer ref="shipMentDrawerRef"/>
     </div>
 </template>
 <script setup>
@@ -146,13 +147,17 @@ import { ref } from 'vue'
 
 import {
     getOrderList,
-    deleteOrder
+    deleteOrder,
+    agreeOrRefund
 } from '@/api/order'
+
+import{toast,showModel,showPrompt} from '@/composables/util.js'
 
 import zhCn from 'element-plus/es/locale/lang/zh-cn' // 引入中文语言包
 import ListHeader from '@/components/ListHeader.vue'
 import ExportExcel from '@/pages/order/composables/ExportExcel.vue'
 import OrderDetailDrawer from './composables/OrderDetailDrawer.vue'
+import shipMentDrawer from './composables/shipMentDrawer.vue'
 
 import { useInitTable } from '@/composables/useCommon.js'
 
@@ -250,6 +255,27 @@ const openOrderDetail=(row)=>{
     OrderDetailDate.value=row
     OrderDetailDrawerRef.value.open()
     console.log(row);
+}
+
+//同意or拒绝付款
+const handleRefund=(id,agree)=>{
+   (agree? showModel('是否同意该订单退款...') : showPrompt('请输入退款理由'))
+   .then(({value})=>{
+    let data={agree}
+    if(!agree){
+        data.disagree_reason=value
+    }
+    agreeOrRefund(id,data).then(()=>{
+        getData()
+        toast('提交成功')
+    })
+   })
+}
+
+//订单发货
+const shipMentDrawerRef=ref(null)
+const handleShipMent=(id)=>{
+    shipMentDrawerRef.value.open(id)
 }
 
 
