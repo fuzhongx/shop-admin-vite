@@ -75,7 +75,7 @@
                 </el-row>
             </el-form>
 
-            <el-table :data="tableData" stripe style="width: 100%"  height="500" v-loading="loading" class="mt-5">
+            <el-table :data="tableData" stripe style="width: 100%"  height="420" v-loading="loading" class="mt-5">
                 <el-table-column label="ID" prop="id" align="center" width="50" />
                 <el-table-column label="头像" align="center" width="120">
                     <template #default="{ row }">

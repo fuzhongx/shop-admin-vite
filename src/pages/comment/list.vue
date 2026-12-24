@@ -18,7 +18,51 @@
             </el-form>
         </template>
 
-        <el-table :data="tableData" stripe style="width: 100%"  height="500" v-loading="loading">
+        <el-table :data="tableData" stripe style="width: 100%"  height="500" v-loading="loading"
+        :preserve-expanded-content="preserveExpanded"
+        >
+
+            <el-table-column type="expand">
+                    <template #default="{row}">
+                     <div class="flex ml-15" >
+                      <el-avatar  :size="50" shape="circle" :src="row.user.avatar" fit="fill" class="mx-3"></el-avatar>
+                      
+                      <div class="w-[100%] px-3">
+                        <div class="flex justify-between">
+                            <div>
+                                <p>{{ row.user.username }} <small>{{ row.review_time }}</small></p>
+                                <p>{{ row.review.data }}</p>
+                            </div>
+                           
+                            <el-button v-if="!row.review"  @click="handelReview(row.id)" size="small" class="mr-2">回复</el-button>
+                            
+                        </div>
+                     
+                        <div class="mt-2">
+                            <el-image v-for="(item,index) in row.review.image" :key="index" :src="item" fit="fill" :lazy="true"
+                             style="width: 100px; height: 100px;" class="rounded"></el-image>
+                        </div>
+
+                        <div v-if="row.review" class="bg-gray-100 w-[100%] p-3 mt-4 rounded" v-for="(item,index) in row.extra" :key="index">
+                            <div class="flex justify-between mb-2">
+                                <h6 class="font-bold">客服</h6>
+                                <el-button type="primary" size="small"  @click="handleUpdateReview(row.id,item)" 
+                                class=" bg-gray-400 border-gray-200" style="border-radius: 12px;">修改</el-button>
+                            </div>
+                            <div>{{item.data}}</div>
+                        </div>
+                        <div v-if="showReview">
+                            <el-input  v-model="reviewContent" type="textarea"></el-input>
+                            <el-button class="mt-1" type="primary" size="default" @click.keyup.enter="handleSubmitReview(row.id)" :loading="loading ">保存</el-button>
+                            <el-button class="mt-1" type="info" size="default" @click="()=>showReview=false">取消</el-button>
+                        </div>
+                      </div>
+
+                     </div>
+                    </template>
+                </el-table-column>
+
+
             <el-table-column label="ID" align="center" prop="id" width="80" />
             <el-table-column prop="content" label="商品">
                 <template #default="{ row }">
@@ -69,9 +113,11 @@ import { ref } from 'vue'
 import {
     getGoodsCommentList,
     updateGoodsCommentStatus,
-} from '@/api/goods_Comment'
+    reviewGoodsComment
+} from '@/api/goods_comment'
 
-import ListHeader from '@/components/ListHeader.vue'
+import{toast,showModel,showPrompt} from '@/composables/util.js'
+
 import { useInitTable } from '@/composables/useCommon.js'
 
 //所属角色
@@ -108,7 +154,36 @@ const {
     updateStatus: updateGoodsCommentStatus
 })
 
+const preserveExpanded = ref(true)
 
+//回复评论
+const handelReview=(id)=>{
+    showPrompt('请输入回复内容').then(({value})=>{
+        reviewGoodsComment(id,value).then(res=>{
+            getData()
+            toast('回复成功！')
+        })
+    })
+}
+
+const reviewContent=ref()
+const showReview=ref(false)
+//修改评论
+const handleUpdateReview=(id,item)=>{
+    reviewContent.value=item.data
+    showReview.value=true
+}
+
+const handleSubmitReview=(id)=>{
+    loading.value=true
+    reviewGoodsComment(id,reviewContent.value).then(res=>{
+            getData()
+            toast('修改成功！')
+        }).finally(()=>{
+            showReview.value=false
+            loading.value=false
+        })
+}
 </script>
 <style scoped></style>
 

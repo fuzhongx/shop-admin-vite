@@ -68,7 +68,7 @@
                 <ListHeader  @refresh="getData" @delete="handleDeleteMuitiSelection" @download="handleExportExcel"  :layout="['delete', 'refresh','download']"  />
             </template>
 
-            <el-table :data="tableData" stripe style="width: 100%"   height="500" v-loading="loading" @selection-change="handleSelectionChange">
+            <el-table :data="tableData" stripe style="width: 100%"   height="420" v-loading="loading" @selection-change="handleSelectionChange">
                 <el-table-column type="selection" width="50" />
                 <el-table-column prop="content" label="商品" width="350">
                     <template #default="{row}">
