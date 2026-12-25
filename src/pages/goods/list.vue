@@ -114,25 +114,57 @@
 
             <FormDrawer :title="DrawerTitle" @submit="UpdataAndCreateActive" ref="FormDrawerRefs">
                 <el-form :model="form" ref="formRef" :rules="rules" label-width="80px">
-                    <el-form-item label="用户名" prop="username">
-                        <el-input v-model="form.username"></el-input>
+                    <el-form-item label="封面" prop="cover">
+                        <ChooseImage v-model="form.cover" />
                     </el-form-item>
-                    <el-form-item label="密码" prop="password">
-                        <el-input v-model="form.password"></el-input>
-                    </el-form-item>
-                    <el-form-item label="头像" prop="avatar">
-                        <ChooseImage v-model="form.avatar" />
-                    </el-form-item>
-                    <el-form-item label="所属角色" prop="role_id">
-                        <el-select v-model="form.role_id" value-key="" placeholder="选择所属角色">
-                            <el-option v-for="item in roles" :key="item.id" :label="item.name" :value="item.id">
+
+                    <el-form-item label="商品分类" >
+                        <el-select v-model="form.category_id"  placeholder="选择所属角色" style="width: 50%;">
+                            <el-option v-for="item in Category_List" :key="item.id" :label="item.name" :value="item.id">
                             </el-option>
                         </el-select>
-
                     </el-form-item>
-                    <el-form-item label="状态" prop="status">
-                        <el-switch v-model='form.status' :active-value="1" :inactive-value="0">
-                        </el-switch>
+
+                    <el-form-item label="商品描述" prop="desc">
+                        <el-input v-model="form.desc" type="textarea"></el-input>
+                    </el-form-item>
+
+                    <el-form-item label="商品单位" prop="unit">
+                        <el-input v-model="form.unit" style="width: 50%;"></el-input>
+                    </el-form-item>
+                  
+                    <el-form-item label="总库存" prop="stock">
+                        <el-input v-model="form.stock" style="width: 50%;">
+                        <template #append>件</template>
+                        </el-input>
+                    </el-form-item>
+                   
+                    <el-form-item label="库存预警" prop="min_stock">
+                        <el-input v-model="form.min_stock" style="width: 50%;" >
+                        <template #append>件</template>
+                        </el-input>
+                    </el-form-item>
+
+                    <el-form-item label="最低销售价" prop="min_price">
+                        <el-input v-model="form.min_price" style="width: 50%;">
+                        <template #append>元</template>
+                        </el-input>
+                    </el-form-item>
+
+                    <el-form-item label="最低原价" prop="min_oprice">
+                        <el-input v-model="form.min_oprice" style="width: 50%;">
+                        <template #append>元</template>
+                        </el-input>
+                    </el-form-item>
+
+                    <el-form-item label="库存显示" prop="stock_display">
+                      <el-radio  :label="1" v-model="form.stock_display" >是</el-radio>
+                      <el-radio  :label="0" v-model="form.stock_display">否</el-radio>
+                    </el-form-item>
+
+                    <el-form-item label="是否上架" prop="status">
+                      <el-radio  :label="0" v-model="form.status">放入仓库</el-radio>
+                      <el-radio  :label="1" v-model="form.status">立即上架</el-radio>
                     </el-form-item>
                 </el-form>
             </FormDrawer>
@@ -140,7 +172,7 @@
     </div>
 </template>
 <script setup>
-import { ref,computed } from 'vue'
+import { ref } from 'vue'
 
 import {
     getGoodsList,
@@ -208,16 +240,17 @@ const {
     UpdataAndCreateActive,
 } = useInitForm({
     form: {
-        title: '',
-        category_id: null,
-        cover: '',
-        unit: 'kg',
-        stock: 200,
-        min_stock: 10,
-        status: 1,
-        stock_display: 1,
-        min_price: 1,
-        min_oprice: 100
+        title: '',  //商品名称
+        category_id: null,//商品分类
+        cover: '',  //商品封面
+        desc:null,  //商品描述
+        unit: '件', //商品单位
+        stock: 200,  //总库存
+        min_stock: 10,//库存预警
+        status: 1, //是否上架 0仓库1上架
+        stock_display: 1, //库存显示 0隐藏1禁用
+        min_price: 1, //最低销售价
+        min_oprice: 100  //最低原价
     },
     getData,
     update: updateGoods,
@@ -254,7 +287,10 @@ const tabBars = ref([
 
 const selectFormShow=ref(false)
 const Category_List = ref([])
-getCategoryList().then(res => Category_List.value = res)
+getCategoryList().then(res => {
+    Category_List.value = res
+    console.log(res);
+})
 
 const openSelectForm=()=>{
     selectFormShow.value=!selectFormShow.value

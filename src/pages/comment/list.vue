@@ -1,18 +1,18 @@
 <template>
     <el-card shadow="never">
         <template #header>
-            <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData">
-                <el-row :gutter="20" class="items-center">
-                    <el-col :lg="16" :md="12" :offset="0" class="flex items-center">
+            <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData" >
+                <el-row :gutter="20">
+                    <el-col :lg="8" :md="8" :offset="0" class="flex items-center"  >
                         <el-form-item label="商品标题" class="text-black">
                             <el-input v-model="selectForm.title" placeholder="商品标题" clearable></el-input>
                         </el-form-item>
                     </el-col>
-                    <el-col :lg="8" :md="12" :offset="0">
-                        <div class="flex justify-end">
+                    <el-col :lg="8" :md="8" :offset="0">
+                        <el-form-item>
                             <el-button type="primary" @click="getData">搜索</el-button>
                             <el-button @click="resetForm">重置</el-button>
-                        </div>
+                        </el-form-item>
                     </el-col>
                 </el-row>
             </el-form>
@@ -49,10 +49,10 @@
                                 <el-button type="primary" size="small"  @click="handleUpdateReview(row.id,item)" 
                                 class=" bg-gray-400 border-gray-200" style="border-radius: 12px;">修改</el-button>
                             </div>
-                            <div>{{item.data}}</div>
+                            <div  @click="handelReview(row.id)">{{item.data}}</div>
                         </div>
                         <div v-if="showReview">
-                            <el-input  v-model="reviewContent" type="textarea"></el-input>
+                            <el-input  v-model="reviewContent" :placeholder="'回复' + ''+row.user.username" type="textarea"></el-input>
                             <el-button class="mt-1" type="primary" size="default" @click.keyup.enter="handleSubmitReview(row.id)" :loading="loading ">保存</el-button>
                             <el-button class="mt-1" type="info" size="default" @click="()=>showReview=false">取消</el-button>
                         </div>

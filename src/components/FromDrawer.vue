@@ -73,13 +73,4 @@ defineExpose({
 </script>
 
 <style scoped>
-.FormDrawer {
-    position: relative;
-}
-
-.FormDrawer .submitBtn {
-    position: absolute;
-    bottom: 30px;
-    left: 20px;
-}
 </style>
