@@ -8,11 +8,20 @@ export function getGoodsList(page = 1,query={}) {
     return axios.get(`/admin/goods/${page}${r}`)
 }
 
-// 删除
-export function deleteGoods(ids) {
-    return axios.post(`/admin/goods/delete_all`,{ids})
-}
 
+
+
+// 批量删除
+export function deleteGoods(ids) {
+    ids=Array.isArray(ids)? ids : [ids]
+     return axios.post(`/admin/goods/delete_all`,{ids})
+ }
+
+// 批量恢复
+export function unDeleteGoods(ids) {
+    ids=Array.isArray(ids)? ids : [ids]
+     return axios.post(`/admin/goods/restore`,{ids})
+ }
 
 //新增
 export function createGoods(data) {
@@ -33,3 +42,15 @@ export function updateGoodsStatus(ids, status) {
 export function setGoodsImage(id,banners) {
     return axios.post(`/admin/goods/banners/${id}`,{banners})
 }
+
+//查看商品
+export function readGoods(id) {
+    return axios.get(`/admin/goods/read/${id}`)
+}
+
+//批量上架、下架
+export function GoodsChangeStatus(ids,status) {
+    return axios.post(`/admin/goods/changestatus`,{ids,status})
+}
+
+

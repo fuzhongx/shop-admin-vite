@@ -1,7 +1,14 @@
 <template>
-    <div class="w-[178px] h-[178px] rounded mr-2" v-if="modelValue">
+    <div class="w-[178px] h-[178px] rounded mr-2" v-if="!Array.isArray(modelValue)">
         <el-image  :src="modelValue" fit="cover"></el-image>
     </div>
+    <div  v-else  class="flex">
+        <div  class="w-[178px] h-[178px] rounded mr-2 relative" v-for="(url,index) in modelValue" :key="index">
+        <el-image   :src="url" fit="cover" ></el-image>
+        <el-icon class="absolute top-1 right-1  bg-white cursor-pointer rounded" @click="handleCloseImage(url)"><CircleClose /></el-icon>
+    </div>
+    </div>
+  
     <div class="UnloadImage" @click="open">
         <el-icon>
             <Plus />
@@ -72,6 +79,13 @@ const handleChoose = (changeImage) => {
 const submit = () => {
     emit('update:modelValue', urls[0])
     close()
+}
+
+// 删除图片按钮
+const handleCloseImage=(url)=>{
+    let t=props.modelValue.filter(o=>o!=url)
+    emit('update:modelValue', t)
+    console.log(1,t);
 }
 
 

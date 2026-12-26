@@ -8,12 +8,12 @@
             <template #header>
                 <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData">
                     <el-row :gutter="20" class="items-center">
-                        <el-col  :lg="6" :md="6" :offset="0">
+                        <el-col  :lg="6" :md="8" :offset="0">
                             <el-form-item label="商品名称">
                                 <el-input v-model="selectForm.title" placeholder="商品名称" clearable></el-input>
                             </el-form-item>
                         </el-col>
-                        <el-col  :lg="6" :md="12" :offset="0" class="flex items-center" v-if="selectFormShow">
+                        <el-col  :lg="6" :md="8" :offset="0" class="flex items-center" v-if="selectFormShow">
                             <el-form-item label="商品分类" class="text-black">
                                 <el-select v-model="selectForm.category_id" placeholder="请选择商品分类" clearable filterable>
                                     <el-option v-for="item in Category_List" :key="item.id" :label="item.name"
@@ -24,7 +24,7 @@
                             </el-form-item>
                         </el-col>
 
-                        <el-col :lg="6" :md="6" :offset="0">
+                        <el-col :lg="6" :md="8" :offset="0">
                             <div class="flex justify-end h-[50px]">
                                 <el-button type="primary" @click="getData">搜索</el-button>
                                 <el-button @click="resetForm">重置</el-button>
@@ -41,10 +41,25 @@
                 </el-form>
 
                 <!-- 刷新和新增 -->
-                <ListHeader @create="handleCreateOpen" @refresh="getData" :layout="['create', 'refresh']" />
-            </template>
+                <ListHeader 
+                v-if="selectForm.tab=='delete'"
+                @refresh="getData"
+                @unDelete="handleDeleteMuitiSelection('unDelete')" 
+                :layout="['unDelete','refresh']"   :disabled=" muitiSelecttionId.length==0? true : false"/>
 
-            <el-table :data="tableData" stripe style="width: 100%"   height="420" v-loading="loading">
+                <ListHeader 
+                v-else
+                @create="handleCreateOpen" 
+                @refresh="getData"
+                @delete="handleDeleteMuitiSelection"
+                @up="handleDeleteMuitiSelection('up')"
+                @down="handleDeleteMuitiSelection('down')" 
+                :layout="['create','delete','up','down','refresh']"  :disabled=" muitiSelecttionId.length==0? true : false"/>
+ 
+            </template>
+            {{ }}
+            <el-table :data="tableData" stripe style="width: 100%"   height="420" v-loading="loading" ref="multipleTableRef"
+            @selection-change="handleSelectionChange">
                 <el-table-column type="selection" width="50" />
                 <el-table-column prop="content" label="商品">
                     <template #default="{ row }">
@@ -94,7 +109,7 @@
                             <el-button class="px-0" type="primary" size="small" text
                                 @click="handleUpdateOpen(row)">商品规格</el-button>
                             <el-button class="px-0" type="primary" size="small" text
-                                @click="handleUpdateOpen(row)">设置轮播图</el-button>
+                                @click="handleSetGoodsIamge(row)">设置轮播图</el-button>
                             <el-button class="px-0" type="primary" size="small" text
                                 @click="handleUpdateOpen(row)">商品详情</el-button>
                             <el-popconfirm title="是否删除该商品？" confirm-button-text="确认" cancel-button-text="取消"
@@ -114,8 +129,13 @@
 
             <FormDrawer :title="DrawerTitle" @submit="UpdataAndCreateActive" ref="FormDrawerRefs">
                 <el-form :model="form" ref="formRef" :rules="rules" label-width="80px">
+                  
                     <el-form-item label="封面" prop="cover">
                         <ChooseImage v-model="form.cover" />
+                    </el-form-item>
+
+                    <el-form-item label="商品名称" prop="desc">
+                        <el-input v-model="form.title" style="width: 50%;"></el-input>
                     </el-form-item>
 
                     <el-form-item label="商品分类" >
@@ -126,7 +146,7 @@
                     </el-form-item>
 
                     <el-form-item label="商品描述" prop="desc">
-                        <el-input v-model="form.desc" type="textarea"></el-input>
+                        <el-input v-model="form.desc" type="textarea" style="width: 70%;"></el-input>
                     </el-form-item>
 
                     <el-form-item label="商品单位" prop="unit">
@@ -168,18 +188,23 @@
                     </el-form-item>
                 </el-form>
             </FormDrawer>
+            <banners ref="setBannerRef"></banners>
+            
         </el-card>
     </div>
 </template>
 <script setup>
 import { ref } from 'vue'
+import banners from './banners.vue'
 
 import {
     getGoodsList,
     updateGoodsStatus,
     updateGoods,
     createGoods,
-    deleteGoods
+    deleteGoods,
+    GoodsChangeStatus,
+    unDeleteGoods
 } from '@/api/goods'
 
 import {
@@ -191,8 +216,6 @@ import FormDrawer from '@/components/FromDrawer.vue'
 import ChooseImage from '@/components/ChooseImage.vue'
 import { useInitTable, useInitForm } from '@/composables/useCommon.js'
 
-//所属角色
-const roles = ref([])
 
 //列表，分页，搜索,删除，修改状态
 const {
@@ -206,6 +229,9 @@ const {
     limit,
     getData,
     handleDelete,
+    muitiSelecttionId,
+    handleDeleteMuitiSelection,
+    handleSelectionChange,
     handleStatusChange
 } = useInitTable({
     selectForm: {
@@ -221,10 +247,12 @@ const {
             o.statusLoading = false //自定义switch 按钮loading值
             return o
         })
-        roles.value = res.roles
         total.value = res.totalCount
     },
-    delete: deleteGoods,
+    delete:deleteGoods,
+    up:GoodsChangeStatus,
+    down:GoodsChangeStatus,
+    unDelete:unDeleteGoods,
     updateStatus: updateGoodsStatus
 })
 
@@ -285,6 +313,7 @@ const tabBars = ref([
 
 ])
 
+
 const selectFormShow=ref(false)
 const Category_List = ref([])
 getCategoryList().then(res => {
@@ -295,6 +324,13 @@ getCategoryList().then(res => {
 const openSelectForm=()=>{
     selectFormShow.value=!selectFormShow.value
 }
+
+const setBannerRef=ref(null)
+const handleSetGoodsIamge=(row)=>{
+    setBannerRef.value.open(row)
+}
+
+
 
 
 

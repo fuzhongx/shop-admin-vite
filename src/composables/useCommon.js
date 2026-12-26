@@ -71,16 +71,35 @@ export function useInitTable(opt = {}) {
 
     //批量删除
     const multipleTableRef = ref(null)
-    const muitiSelecttionId = ref(null)
+    const muitiSelecttionId = ref([])
     const handleSelectionChange = (e) => {
         muitiSelecttionId.value = e.map(o => o.id)
     }
 
-    const handleDeleteMuitiSelection = () => {
+    const handleDeleteMuitiSelection = (type) => {
         loading.value = true
-        opt.delete(muitiSelecttionId.value)
-            .then(res => {
-                toast('删除成功')
+        let fun
+        switch(type){
+            case 'up': fun=opt.up(muitiSelecttionId.value,1)
+            break;
+            case 'down': fun=opt.down(muitiSelecttionId.value,0)
+            break;
+            case 'unDelete': fun=opt.unDelete(muitiSelecttionId.value)
+            break;
+            default: fun= opt.delete(muitiSelecttionId.value)
+            break;
+        }
+        fun .then(res => {
+            switch(type){
+                case 'up':   toast('批量上架成功！')
+                break;
+                case 'down': toast('批量下架成功！')
+                break;
+                case 'unDelete': toast('批量恢复成功！')
+                break;
+                default: toast('删除成功')
+                break;
+            }
                 //清除选中节点
                 if (multipleTableRef.value) {
                     multipleTableRef.value.clearSelection()
@@ -105,6 +124,7 @@ export function useInitTable(opt = {}) {
         handleDelete,
         handleStatusChange,
         multipleTableRef,
+        muitiSelecttionId,
         handleSelectionChange,
         handleDeleteMuitiSelection
     }
