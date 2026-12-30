@@ -18,7 +18,7 @@
             </el-form>
         </template>
 
-        <el-table :data="tableData" stripe style="width: 100%"  height="500" v-loading="loading"
+        <el-table :data="tableData" stripe style="width: 100%"  v-loading="loading"
         :preserve-expanded-content="preserveExpanded"
         >
 
@@ -64,7 +64,7 @@
 
 
             <el-table-column label="ID" align="center" prop="id" width="80" />
-            <el-table-column prop="content" label="商品">
+            <el-table-column prop="content" label="商品" width="250">
                 <template #default="{ row }">
                     <div class="flex ">
                         <div>
@@ -76,7 +76,7 @@
                     </div>
                 </template>
             </el-table-column>
-            <el-table-column label="评价信息">
+            <el-table-column label="评价信息" width="250">
                 <template #default="{ row }">
                    <div>
                     <div>user:{{ row.user.username }}</div>

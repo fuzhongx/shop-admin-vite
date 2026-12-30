@@ -4,7 +4,7 @@
             <el-col :lg="6" :md="6" :offset="0" v-for="(item, index) in agenTotal" :key="index">
                 <el-card shadow="hover">
                     <div class="flex items-center">
-                        <div :style="{'background-color': colorList[index].color}" class="iconClass">
+                        <div :style="{ 'background-color': colorList[index].color }" class="iconClass">
                             <el-icon size="20" class="text-white">
                                 <component :is="iconList[index].name"></component>
                             </el-icon>
@@ -19,47 +19,51 @@
         </el-row>
 
         <el-card shadow="never" class="mt-5">
-            <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData">
+            <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData" label-width="80">
                 <el-row :gutter="20" class="items-center">
-                    <el-col :lg="7" :md="6" :offset="0">
+                    <el-col :lg="7" :md="12" :offset="0">
                         <el-form-item label="时间段">
-                            <el-radio-group v-model="selectForm.type" size="">
+                            <el-radio-group v-model="selectForm.type" size="" style="width: 100%;">
                                 <el-radio-button :value="item.key" v-for="item in timeTabs" :key="item.key"
                                     @change="getData">{{ item.name }}</el-radio-button>
                             </el-radio-group>
                         </el-form-item>
                     </el-col>
-                    <el-col  :lg="6" :md="6" :offset="0">
+                    <el-col :lg="7" :md="12" :offset="0">
                         <el-form-item label="关键字">
-                            <el-input v-model="selectForm.keyword" placeholder="手机号/邮箱/用户.." clearable></el-input>
+                            <el-input style="100%" v-model="selectForm.keyword" placeholder="手机号/邮箱/用户.."
+                                clearable></el-input>
                         </el-form-item>
                     </el-col>
-                    <el-col  :lg="10" :md="6" :offset="0" class="flex items-center" v-if="selectFormShow">
-                        <el-form-item label="时间段">
+                    <el-col :lg="7" :md="12" :offset="0" v-if="selectFormShow">
+                        <el-form-item label="开始时间">
                             <el-config-provider :locale="zhCn">
-                                <el-date-picker 
-                                 v-model="startAndEndTime"
-                                 type="datetimerange"
-                                 start-placeholder="开始时间"
-                                 end-placeholder="结束时间" 
-                                 date-format="YYYY-MM-DD"
-                                 format="YYYY-MM-DD"
-                                 value-format="YYYY-MM-DD"
-                                 @change="handleChangeTime"/>
+                                <el-date-picker style="width: 100%;" v-model="selectForm.starttime" type="datetime"
+                                    placeholder="请选择开始时间" format="YYYY-MM-DD" date-format="YYYY-MM-DD"
+                                    value-format="YYYY-MM-DD" :show-now=false />
+                            </el-config-provider>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :lg="7" :md="12" :offset="0" v-if="selectFormShow">
+                        <el-form-item label="结束时间">
+                            <el-config-provider :locale="zhCn">
+                                <el-date-picker style="width: 100%;" v-model="selectForm.endtime" type="datetime"
+                                    placeholder="请选择开始时间" format="YYYY-MM-DD" date-format="YYYY-MM-DD"
+                                    value-format="YYYY-MM-DD" :show-now=false />
                             </el-config-provider>
                         </el-form-item>
                     </el-col>
 
-                    <el-col  :lg="6" :md="6" v-if="selectFormShow">
+                    <el-col :lg="7" :md="12" v-if="selectFormShow">
                         <el-form-item label="用户类型">
-                            <el-select v-model="selectForm.level"  clearable filterable>
+                            <el-select v-model="selectForm.level" clearable filterable style="width:100%">
                                 <el-option v-for="item in levelList" :key="item.id" :label="item.value" :value="item.id">
                                 </el-option>
                             </el-select>
                         </el-form-item>
                     </el-col>
 
-                    <el-col  :lg="6" :md="6" :offset="0">
+                    <el-col :lg="7" :md="12" :offset="0">
                         <div class="flex justify-end h-[50px]">
                             <el-button type="primary" @click="getData">搜索</el-button>
                             <el-button @click="resetForm">重置</el-button>
@@ -75,23 +79,24 @@
                 </el-row>
             </el-form>
 
-            <el-table :data="tableData" stripe style="width: 100%"  height="420" v-loading="loading" class="mt-5">
+            <el-table :data="tableData" stripe style="width: 100%" height="420" v-loading="loading" class="mt-5">
                 <el-table-column label="ID" prop="id" align="center" width="50" />
                 <el-table-column label="头像" align="center" width="120">
                     <template #default="{ row }">
-                      <el-avatar icon="el-icon-user-solid" size="large" shape="circle" :src="row.avatar" fit="fill"></el-avatar>
+                        <el-avatar icon="el-icon-user-solid" size="large" shape="circle" :src="row.avatar"
+                            fit="fill"></el-avatar>
                     </template>
                 </el-table-column>
-                <el-table-column label="用户信息"   width="250">
+                <el-table-column label="用户信息" width="250">
                     <template #default="{ row }">
                         <div>
                             <p>用户：{{ row.username }}</p>
                             <p>昵称：{{ row.nickname }}</p>
-                            <p>姓名：{{ row.user_info?  row.user_info.name:'' }}</p>
+                            <p>姓名：{{ row.user_info ? row.user_info.name : '' }}</p>
                             <p>电话：{{ row.phone }}</p>
                             <div>
-                                <p>开始时间：{{ row.create_time }}</p> 
-                                <p>结束时间：{{ row.update_time }}</p> 
+                                <p>开始时间：{{ row.create_time }}</p>
+                                <p>结束时间：{{ row.update_time }}</p>
                             </div>
                         </div>
                     </template>
@@ -103,10 +108,9 @@
                 <el-table-column label="已提现金额" prop="cash_out_price" align="center" width="100" />
                 <el-table-column label="提现次数" prop="cash_out_time" align="center" width="100" />
                 <el-table-column label="未提现金额" prop="no_cash_out_price" align="center" width="100" />
-                <el-table-column label="操作" align="center"  fixed="right"  min-width="120">
+                <el-table-column label="操作" align="center" fixed="right" min-width="120">
                     <template #default="{ row }">
-                        <el-button class="px-0" type="primary" size="small" text
-                            @click="handleOpen(row.id)">推广人</el-button>
+                        <el-button class="px-0" type="primary" size="small" text @click="handleOpen(row.id)">推广人</el-button>
                         <el-button class="px-0" type="primary" size="small" text
                             @click="handleUserOpen(row.id)">推广订单</el-button>
                     </template>
@@ -180,20 +184,20 @@ let levelList = [
 ]
 
 //color
-let colorList=[{
-    id:'1',
-    color:'blue'
+let colorList = [{
+    id: '1',
+    color: 'blue'
 },
 {
-    id:'2',
-    color:'orange'
+    id: '2',
+    color: 'orange'
 },
 {
-    id:'3',
-    color:'green'
-},{
-    id:'4',
-    color:'indigo'
+    id: '3',
+    color: 'green'
+}, {
+    id: '4',
+    color: 'indigo'
 }]
 
 
@@ -213,10 +217,10 @@ const {
         keyword: '',
         type: 'all',
         timer: null,
-        starttime:'',
-        endtime:'',
+        starttime: '',
+        endtime: '',
         level: 1,
-        user_id:null
+        user_id: null
     },
     getList: getAgentList,
     onGetListSuccess: (res) => {
@@ -230,14 +234,6 @@ const {
 })
 
 
-const startAndEndTime = ref([])
-const handleChangeTime = (e) => {
-    if(e){
-    selectForm.starttime=e[0]
-    selectForm.endtime=e[1]
-    }
-}
-
 
 //展开按钮
 const selectFormShow = ref(false)
@@ -246,20 +242,20 @@ const openSelectForm = () => {
 }
 
 
-const dataDrawearRef=ref(null)
-const title=ref()
+const dataDrawearRef = ref(null)
+const title = ref()
 
-const title1=ref('推广人列表')
-const title2=ref('推广订单')
+const title1 = ref('推广人列表')
+const title2 = ref('推广订单')
 
-const handleOpen=(id)=>{
-    title.value='推广人列表'
-    dataDrawearRef.value.open(id,title1.value)
+const handleOpen = (id) => {
+    title.value = '推广人列表'
+    dataDrawearRef.value.open(id, title1.value)
 }
 
-const handleUserOpen=(id)=>{
-    title.value='推广订单'
-    dataDrawearRef.value.open(id,title2.value)
+const handleUserOpen = (id) => {
+    title.value = '推广订单'
+    dataDrawearRef.value.open(id, title2.value)
 }
 
 </script>

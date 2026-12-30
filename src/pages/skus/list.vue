@@ -9,17 +9,17 @@
         <el-table :data="tableData" stripe style="width: 100%"  height="420" @selection-change="handleSelectionChange" v-loading="loading"
             ref="multipleTableRef">
             <el-table-column type="selection"></el-table-column>
-            <el-table-column prop="name" label="规格名称" />
-            <el-table-column prop="default" label="规格值" align="center" />
+            <el-table-column prop="name" label="规格名称" align="center" width="200"/>
+            <el-table-column prop="default" label="规格值" align="center"  width="200"/>
             <el-table-column prop="order" label="排序" align="center" />
-            <el-table-column prop="status" label="状态" align="center">
+            <el-table-column prop="status" label="状态" align="center"  width="150">
                 <template #default="{ row }">
                     <el-switch :modelValue='row.status' :active-value="1" :inactive-value="0" :loading="row.statusLoading"
                         @change="handleStatusChange($event, row)">
                     </el-switch>
                 </template>
             </el-table-column>
-            <el-table-column label="操作" align="center">
+            <el-table-column label="操作" align="center" fixed="right"  width="200">
                 <template #default="scope">
                     <el-button type="primary" size="small" text @click="handleUpdateOpen(scope.row)">修改</el-button>
                     <el-popconfirm title="是否删除该规格？" confirm-button-text="确认" cancel-button-text="取消"

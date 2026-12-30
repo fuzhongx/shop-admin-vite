@@ -6,8 +6,8 @@
         </template>
 
         <el-table :data="tableData" stripe style="width: 100%"  height="420" v-loading="loading">
-            <el-table-column prop="name" label="角色名称" />
-            <el-table-column prop="desc" label="角色描述" align="center" />
+            <el-table-column prop="name" label="角色名称" align="center" width="200" />
+            <el-table-column prop="desc" label="角色描述" align="center"  width="400"/>
             <el-table-column prop="status" label="状态" align="center">
                 <template #default="{ row }">
                     <el-switch :modelValue='row.status' :active-value="1" :inactive-value="0" :loading="row.statusLoading"
@@ -15,7 +15,7 @@
                     </el-switch>
                 </template>
             </el-table-column>
-            <el-table-column label="操作" align="center">
+            <el-table-column label="操作" align="center"  width="300" fixed="right">
                 <template #default="scope">
                     <el-button type="primary" size="small" text @click="openSetRules(scope.row)">配置权限</el-button>
                     <el-button type="primary" size="small" text @click="handleUpdateOpen(scope.row)">修改</el-button>

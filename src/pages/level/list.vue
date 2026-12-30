@@ -16,7 +16,7 @@
                     </el-switch>
                 </template>
             </el-table-column>
-            <el-table-column label="操作" align="center">
+            <el-table-column label="操作" align="center" fixed="right" width="150">
                 <template #default="scope">
                     <el-button type="primary" size="small" text @click="handleUpdateOpen(scope.row)">修改</el-button>
                     <el-popconfirm title="是否删除该会员？" confirm-button-text="确认" cancel-button-text="取消"

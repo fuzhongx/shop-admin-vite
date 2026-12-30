@@ -1,15 +1,15 @@
 <template>
     <el-card shadow="never">
         <template #header>
-            <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData">
+            <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData" label-width="80">
                 <el-row :gutter="20" class="items-center">
-                    <el-col :lg="16" :md="12" :offset="0" class="flex items-center">
+                    <el-col :lg="16" :md="12" :offset="0" class="flex">
                         <el-form-item label="关键字" class="text-black">
                             <el-input v-model="selectForm.keyword" placeholder="手机号/邮箱/用户..." clearable></el-input>
                         </el-form-item>
-                        <el-form-item label="会员等级" class="text-black">
-                            <el-select v-model="selectForm.user_level_id" placeholder="选择会员等级" clearable filterable>
-                                <el-option v-for="item in user_level" :key="item.id" :label="item.name" :value="item.id">
+                        <el-form-item label="会员等级">
+                            <el-select style="width: 100%;" v-model="selectForm.user_level_id" placeholder="选择会员等级" clearable filterable>
+                                <el-option  v-for="item in user_level" :key="item.id" :label="item.name" :value="item.id">
                                 </el-option>
                             </el-select>
 
@@ -29,7 +29,7 @@
         </template>
 
         <el-table :data="tableData" stripe style="width: 100%"  height="420" v-loading="loading">
-            <el-table-column prop="content" label="会员" width="200">
+            <el-table-column prop="content" label="会员" width="250">
                 <template #default="{ row }">
                     <div class="flex items-center">
                         <div>
@@ -43,7 +43,7 @@
                     </div>
                 </template>
             </el-table-column>
-            <el-table-column label="会员等级" align="center">
+            <el-table-column label="会员等级" align="center"  width="200">
                 <template #default="{ row }">
                     {{ row.user_level ? row.user_level.name : '' }}
                 </template>
@@ -54,14 +54,14 @@
                     <p v-if="row.last_login_time">登录时间：{{ row.last_login_time }}</p>
                 </template>
             </el-table-column>
-            <el-table-column label="状态" align="center">
+            <el-table-column label="状态" align="center" >
                 <template #default="{ row }">
                     <el-switch :modelValue='row.status' :active-value="1" :inactive-value="0" :loading="row.statusLoading"
                         :disabled="row.super == 1" @change="handleStatusChange($event, row)">
                     </el-switch>
                 </template>
             </el-table-column>
-            <el-table-column label="操作" align="center">
+            <el-table-column label="操作" align="center"  width="200" fixed="right">
                 <template #default="scope">
                     <small v-if="scope.row.super == 1" class=" text-gray-500">暂无操作</small>
                     <div v-else>

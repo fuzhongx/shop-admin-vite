@@ -15,7 +15,7 @@
         </el-form-item>
 
         <el-form-item label="分销海报图">
-       
+          <ChooseImage v-model="form.spread_banners"></ChooseImage>
         </el-form-item>
 
       </el-form>
@@ -77,17 +77,18 @@
 
       </el-form>
     </div>
-    
+
     <div class="flex justify-center">
-      <el-button  type="primary"  @click="submit">保存</el-button>
+      <el-button type="primary" @click="submit">保存</el-button>
     </div>
 
-  
+
   </el-card>
 </template>
 <script setup>
 import { ref, reactive } from 'vue'
 import { getAgenSettingtList, UploadAgentAction } from '@/api/distribution.js'
+import ChooseImage from '@/components/ChooseImage.vue'
 
 import { getToken } from '@/composables/auto'
 
@@ -128,16 +129,16 @@ const handlePictureCardPreview = (uploadFile) => {
 }
 
 getAgenSettingtList().then(res => {
-    form.distribution_open = res.distribution_open,
+  form.distribution_open = res.distribution_open,
     form.store_first_rebate = res.store_first_rebate,
     form.store_second_rebate = res.store_second_rebate,
     form.is_self_brokerage = res.is_self_brokerage,
     form.settlement_days = res.settlement_days,
     form.brokerage_method = res.brokerage_method
-    form.spread_banners = res.spread_banners
+  form.spread_banners = res.spread_banners
 })
 
-const submit=()=>{
+const submit = () => {
 
 }
 

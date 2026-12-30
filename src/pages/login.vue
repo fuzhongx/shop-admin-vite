@@ -6,7 +6,7 @@
           <div class="login-left">
             <div class="left-content">
               <h1 class="company-name">公司名称</h1>
-              <h2 class="system-name">厚和商城后台管理系统</h2>
+              <h2 class="system-name">厚和后台管理系统</h2>
               <p class="slogan">商通四海 • 匠心甄选 • 悦享好物</p>
             </div>
             <el-button class="logo-btn">LOGO</el-button>

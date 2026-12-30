@@ -6,7 +6,7 @@
 
         <el-card shadow="never">
             <template #header>
-                <el-form :model="selectForm" ref="selectFormRef" :inline="true" @submit.prevent="getData">
+                <el-form :model="selectForm" ref="selectFormRef" label-width="80" :inline="true" @submit.prevent="getData">
                     <el-row :gutter="20" class="items-center">
                         <el-col :lg="6" :offset="0">
                             <el-form-item label="订单编号">
@@ -27,6 +27,7 @@
                             <el-form-item label="开始时间">
                                 <el-config-provider :locale="zhCn">
                                 <el-date-picker
+                                    style="width: 100%;"
                                     v-model="selectForm.starttime"
                                     type="date"
                                     value-format="YYYY-MM-DD"
@@ -39,6 +40,7 @@
                             <el-form-item label="结束时间">
                                 <el-config-provider :locale="zhCn">
                                 <el-date-picker
+                                    style="width: 100%;"
                                     v-model="selectForm.endtime"
                                     type="date"
                                     value-format="YYYY-MM-DD"
@@ -68,9 +70,9 @@
                 <ListHeader  @refresh="getData" @delete="handleDeleteMuitiSelection" @download="handleExportExcel"  :layout="['delete', 'refresh','download']"  />
             </template>
 
-            <el-table :data="tableData" stripe style="width: 100%"   height="420" v-loading="loading" @selection-change="handleSelectionChange">
+            <el-table :data="tableData" stripe style="width: 100%"   height="400" v-loading="loading" @selection-change="handleSelectionChange">
                 <el-table-column type="selection" width="50" />
-                <el-table-column prop="content" label="商品" width="350">
+                <el-table-column prop="content" label="商品" width="380" >
                     <template #default="{row}">
                         <div class="goodsStyle" >
                             <div>
@@ -97,16 +99,16 @@
                     </template>
                 </el-table-column>
                
-                <el-table-column label="实付款" prop="total_price" align="center" width="100" />
+                <el-table-column label="实付款" prop="total_price" align="center" width="120" />
 
-                <el-table-column label="买家"  align="center">
+                <el-table-column label="买家"  align="center" width="200">
                    <template #default="{row}">
                         <p>{{ row.user.username }}</p>
                         <p>(用户ID : {{ row.user.id }})</p>
                 </template>
                 </el-table-column>
 
-                <el-table-column label="交易状态" >
+                <el-table-column label="交易状态" width="250">
                 <template #default="{row}">
                     <p>付款状态：
                         <el-tag v-if="row.payment_method=='wechart'" type="success" size='small'  effect="dark">微信支付</el-tag>
@@ -114,15 +116,15 @@
                         <el-tag v-else type="info" size="small"  effect="dark">未支付</el-tag>    
                     </p>
                     <p>发货状态:
-                        <el-tag  :type="row.ship_data? 'success':'info'"  size="small" effect="dark">{{ row.ship_data? '已发货' : '未发货' }}</el-tag>
+                        <el-tag class="ml-3"  :type="row.ship_data? 'success':'info'"  size="small" effect="dark">{{ row.ship_data? '已发货' : '未发货' }}</el-tag>
                     </p>
                     <p>收货状态:
-                        <el-tag  :type="row.ship_status=='received'? 'success':'info'" size="small"   effect="dark">{{ row.ship_status=='received'? '已收货' : '未收货' }}</el-tag>
+                        <el-tag class="ml-3" :type="row.ship_status=='received'? 'success':'info'" size="small"   effect="dark">{{ row.ship_status=='received'? '已收货' : '未收货' }}</el-tag>
                     </p>
                 </template>
                 </el-table-column>
 
-                <el-table-column label="操作" align="center">
+                <el-table-column label="操作" align="center" fixed="right">
                     <template #default="{ row }">
                     <el-button  type="primary" text @click="openOrderDetail(row) ">订单详情</el-button>
                     <el-button  v-if="selectForm.tab=='noship'" type="primary" text @click="handleShipMent(row.id)">订单发货</el-button>

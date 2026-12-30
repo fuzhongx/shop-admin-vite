@@ -18,21 +18,21 @@
                 </template>
 
             </el-table-column>
-            <el-table-column prop="statusText" label="状态" align="center">
+            <el-table-column prop="statusText" label="状态" align="center"  width="150">
                 <template #default="{ row }">
                     <div :style="row.statusText == '领取中' ? 'color:red' : 'color:gray'">
                         {{ row.statusText }}
                     </div>
                 </template>
             </el-table-column>
-            <el-table-column prop="value" label="优惠" align="center">
+            <el-table-column prop="value" label="优惠" align="center"  width="200">
                 <template #default="{ row }">
                     {{ row.type == 0 ? '满减 ' + ' ￥' + row.value : '折扣 ' + row.value }}
                 </template>
             </el-table-column>
             <el-table-column prop="total" label="发放数量" align="center" />
             <el-table-column prop="used" label="已使用" align="center" />
-            <el-table-column label="操作" align="center">
+            <el-table-column label="操作" align="center"  width="200" fixed="right">
                 <template #default="{ row }">
                     <el-button v-if="row.statusText == '未开始'" type="primary" size="small" text
                         @click="handleUpdateOpen(row)">修改</el-button>

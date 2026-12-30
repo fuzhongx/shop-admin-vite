@@ -130,14 +130,21 @@ const handleDeeteImage = (ids) => {
 
 }
 
+const props=defineProps({
+   limit:{
+      type:Number,
+      default:1
+   }
+})
+
 
 const emit=defineEmits(['choose'])
 const ChooseImage=computed(()=>list.value.filter(o=>o.checked))
 const handleChooseChecked=(item)=>{
    // 判断只能选一张图片上传
-   if(item.checked && ChooseImage.value.length>1){
+   if(item.checked && ChooseImage.value.length>props.limit){
       item.checked =false
-      return toast('只能选择一张上传','error')
+      return toast(`只能选择${props.limit}张上传`,'error')
    }
    //否则只有一张
    emit('choose',ChooseImage.value)

@@ -1,19 +1,26 @@
 <template>
-    <div class="w-[178px] h-[178px] rounded mr-2" v-if="!Array.isArray(modelValue)">
+  
+    <div class="flex flex-wrap">
+        <div class="w-[100px] h-[100px] rounded mr-2" v-if="!Array.isArray(modelValue)">
         <el-image  :src="modelValue" fit="cover"></el-image>
-    </div>
-    <div  v-else  class="flex">
-        <div  class="w-[178px] h-[178px] rounded mr-2 relative" v-for="(url,index) in modelValue" :key="index">
-        <el-image   :src="url" fit="cover" ></el-image>
-        <el-icon class="absolute top-1 right-1  bg-white cursor-pointer rounded" @click="handleCloseImage(url)"><CircleClose /></el-icon>
-    </div>
-    </div>
+        </div>
+
+        <div  v-else class=" flex flex-wrap">
+        <div  class=" mr-2 relative" v-for="(url,index) in modelValue" :key="index">
+        <el-image   :src="url" fit="cover" class="w-[100px] h-[100px] rounded" ></el-image>
+        <el-icon class="absolute top-1 right-1  bg-white cursor-pointer rounded-full" 
+        @click="handleCloseImage(url)"><CircleClose /></el-icon>
+        </div>
+        </div>
   
     <div class="UnloadImage" @click="open">
         <el-icon>
             <Plus />
         </el-icon>
     </div>
+
+    </div>
+   
     <el-dialog title="图片选择" v-model="dialog" width="80%" top="5vh">
         <el-container class="bg-white rounded" style="height: 80vh;">
             <el-header class="image-header">
@@ -22,7 +29,7 @@
             </el-header>
             <el-container>
                 <ImageAside ref="ImageAsideRef" @change="GetChangeAsideID" />
-                <ImageMain ref="ImageMainRef" @choose="handleChoose" />
+                <ImageMain ref="ImageMainRef" @choose="handleChoose" :limit="limit"/>
             </el-container>
         </el-container>
 
@@ -38,6 +45,7 @@
 import { ref } from 'vue'
 import ImageAside from '@/components/ImageAside.vue'
 import ImageMain from '@/components/ImageMain.vue'
+import {toast} from '@/composables/util.js'
 
 const dialog = ref(false)
 
@@ -67,25 +75,40 @@ const GetChangeAsideID = (image_class_id) => {
 
 //新增修改上传图片
 const props = defineProps({
-    modelValue: [String, Array]
+    modelValue: [String, Array],
+    limit:{
+        type:Number,
+        default:1
+    }
 })
 const emit = defineEmits(['update:modelValue'])
 
 let urls = []
-const handleChoose = (changeImage) => {
-    urls = changeImage.map(o => o.url)
+const handleChoose = (chooseImage) => {
+    urls=chooseImage.map(o => o.url)
 }
 
 const submit = () => {
-    emit('update:modelValue', urls[0])
-    close()
+    let value=[]
+    if(props.limit==1){
+        value=urls[0]
+    }else{
+        value=[...props.modelValue,...urls]
+        if(value.length>props.limit){
+        return toast('最多还能选择'+ (props.limit-props.modelValue.length) + '张图片')
+    }
+    }
+    if(value) {
+        emit('update:modelValue', value)
+        close()
+    }
+
 }
 
 // 删除图片按钮
 const handleCloseImage=(url)=>{
     let t=props.modelValue.filter(o=>o!=url)
     emit('update:modelValue', t)
-    console.log(1,t);
 }
 
 
@@ -106,8 +129,8 @@ const handleCloseImage=(url)=>{
 .UnloadImage {
     font-size: 28px;
     color: #8c939d;
-    width: 178px;
-    height: 178px;
+    width: 100px;
+    height: 100px;
 }
 
 .image-header {

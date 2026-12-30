@@ -22,7 +22,7 @@
         </template>
 
         <el-table :data="tableData" stripe style="width: 100%"  height="420" v-loading="loading">
-            <el-table-column prop="content" label="管理员">
+            <el-table-column prop="content" label="管理员" width="300">
                 <template #default="{ row }">
                     <div class="flex items-center">
                         <div>
@@ -36,19 +36,19 @@
                     </div>
                 </template>
             </el-table-column>
-            <el-table-column label="所属管理员" align="center">
+            <el-table-column label="所属管理员" align="center"  width="200">
                 <template #default="{ row }">
                     {{ row.role?.name || '-' }}
                 </template>
             </el-table-column>
-            <el-table-column label="状态" width="180" align="center">
+            <el-table-column label="状态"  align="center">
                 <template #default="{ row }">
                     <el-switch :modelValue='row.status' :active-value="1" :inactive-value="0" :loading="row.statusLoading"
                         :disabled="row.super == 1" @change="handleStatusChange($event, row)">
                     </el-switch>
                 </template>
             </el-table-column>
-            <el-table-column label="操作" align="center">
+            <el-table-column label="操作" align="center"  width="200" fixed="right">
                 <template #default="scope">
                     <small v-if="scope.row.super == 1" class=" text-gray-500">暂无操作</small>
                     <div v-else>

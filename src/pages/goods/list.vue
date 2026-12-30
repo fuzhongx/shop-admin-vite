@@ -45,23 +45,24 @@
                 v-if="selectForm.tab=='delete'"
                 @refresh="getData"
                 @unDelete="handleDeleteMuitiSelection('unDelete')" 
-                :layout="['unDelete','refresh']"   :disabled=" muitiSelecttionId.length==0? true : false"/>
+                :layout="['unDelete','refresh']"   
+                :disabled=" muitiSelecttionId.length==0? true : false"/>
 
-                <ListHeader 
-                v-else
+                <ListHeader  v-else
                 @create="handleCreateOpen" 
                 @refresh="getData"
                 @delete="handleDeleteMuitiSelection"
                 @up="handleDeleteMuitiSelection('up')"
                 @down="handleDeleteMuitiSelection('down')" 
-                :layout="['create','delete','up','down','refresh']"  :disabled=" muitiSelecttionId.length==0? true : false"/>
- 
+                :layout="['create','delete','up','down','refresh']"  
+                :disabled=" muitiSelecttionId.length==0? true : false"/>
+
             </template>
-            {{ }}
+
             <el-table :data="tableData" stripe style="width: 100%"   height="420" v-loading="loading" ref="multipleTableRef"
             @selection-change="handleSelectionChange">
                 <el-table-column type="selection" width="50" />
-                <el-table-column prop="content" label="商品">
+                <el-table-column prop="content" label="商品"  width="350">
                     <template #default="{ row }">
                         <div class="flex items-center">
                             <div>
@@ -82,8 +83,8 @@
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column label="实际销量" prop="sale_count" align="center" width="100" />
-                <el-table-column label="商品状态" align="center" width="100">
+                <el-table-column label="实际销量" prop="sale_count" align="center" />
+                <el-table-column label="商品状态" align="center" width="150">
                     <template #default="{ row }">
                         <el-tag :type="row.status ? 'success' : 'danger'" size="small">
                             {{ row.status ? '上架' : '仓库' }}</el-tag>
@@ -91,7 +92,7 @@
                     </template>
                 </el-table-column>
 
-                <el-table-column label="审核状态" align="center" v-if="selectForm.tab != 'delete'" width="150">
+                <el-table-column label="审核状态" align="center" v-if="selectForm.tab != 'delete'" width="200">
                     <template #default="{ row }">
                         <div v-if="row.ischeck == 0">
                             <div><el-button type="success" size="small" @click="" plain>审核通过</el-button></div>
@@ -100,17 +101,19 @@
                         <span v-else>{{ row.ischeck == 1 ? '通过' : '拒绝' }}</span>
                     </template>
                 </el-table-column>
-                <el-table-column label="总库存" prop="stock" align="center" width="100" />
-                <el-table-column label="操作" align="center">
+                <el-table-column label="总库存" prop="stock" align="center" width="120" />
+                <el-table-column label="操作" align="center" width="250" fixed="right">
                     <template #default="{ row }">
+                      
                         <div v-if="selectForm.tab != 'delete'">
                             <el-button class="px-0" type="primary" size="small" text
                                 @click="handleUpdateOpen(row)">修改</el-button>
                             <el-button class="px-0" type="primary" size="small" text
                                 @click="handleUpdateOpen(row)">商品规格</el-button>
-                            <el-button class="px-0" type="primary" size="small" text
-                                @click="handleSetGoodsIamge(row)">设置轮播图</el-button>
-                            <el-button class="px-0" type="primary" size="small" text
+                            <el-button class="px-0" :type="row.goods_banner.length==0? 'danger':'primary'" size="small" 
+                            text @click="handleSetGoodsIamge(row)" :loading="row.bannersLoading"
+                              >设置轮播图</el-button>
+                            <el-button class="px-0" :type="row.content? 'danger':'primary'" size="small" text
                                 @click="handleUpdateOpen(row)">商品详情</el-button>
                             <el-popconfirm title="是否删除该商品？" confirm-button-text="确认" cancel-button-text="取消"
                                 @confirm="handleDelete(row.id)">
@@ -188,7 +191,7 @@
                     </el-form-item>
                 </el-form>
             </FormDrawer>
-            <banners ref="setBannerRef"></banners>
+            <banners ref="setBannerRef" @submit="handleSetImage" ></banners>
             
         </el-card>
     </div>
@@ -196,6 +199,7 @@
 <script setup>
 import { ref } from 'vue'
 import banners from './banners.vue'
+import {toast} from '@/composables/util.js'
 
 import {
     getGoodsList,
@@ -204,11 +208,12 @@ import {
     createGoods,
     deleteGoods,
     GoodsChangeStatus,
-    unDeleteGoods
+    unDeleteGoods,
+    setGoodsImage
 } from '@/api/goods'
 
 import {
-    getCategoryList
+    getCategoryList,
 } from '@/api/category'
 
 import ListHeader from '@/components/ListHeader.vue'
@@ -242,12 +247,12 @@ const {
     },
     getList: getGoodsList,
     onGetListSuccess: (res) => {
-        loading.value = false
         tableData.value = res.list.map(o => {
-            o.statusLoading = false //自定义switch 按钮loading值
+            o.bannersLoading = false //自定义按钮loading值
             return o
         })
         total.value = res.totalCount
+        loading.value = false
     },
     delete:deleteGoods,
     up:GoodsChangeStatus,
@@ -327,11 +332,23 @@ const openSelectForm=()=>{
 
 const setBannerRef=ref(null)
 const handleSetGoodsIamge=(row)=>{
-    setBannerRef.value.open(row)
+    row.bannersLoading=true
+    setBannerRef.value.open(row).finally(()=>{
+        row.bannersLoading=false
+    })
 }
 
 
-
+const handleSetImage=(goodsId,banners)=>{
+    setBannerRef.value.openShowLoading()
+    setGoodsImage(goodsId,banners).then(res=>{
+      toast('设置成功 ！')
+      getData(currenPage.value)
+    }).finally(()=>{
+        setBannerRef.value.openHideLoading()
+        setBannerRef.value.close()
+    })
+}
 
 
 </script>

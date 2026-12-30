@@ -14,10 +14,10 @@
         </template>
 
         <el-table :data="tableData" stripe style="width: 100%"  height="420" v-loading="loading">
-            <el-table-column prop="content" label="公告标题" />
-            <el-table-column prop="create_time" label="发布时间" align="center" />
-            <el-table-column prop="update_time" label="更新时间"  align="center" />
-            <el-table-column label="操作" align="center">
+            <el-table-column prop="content" label="公告标题"  width="600"/>
+            <el-table-column prop="create_time" label="发布时间" align="center"  width="200"/>
+            <el-table-column prop="update_time" label="更新时间"  align="center"  width="200"/>
+            <el-table-column label="操作" align="center" width="200" fixed="right">
                 <template #default="scope">
                     <el-button type="primary" size="small" text @click="handleUpdateOpen(scope.row)">修改</el-button>
                     <el-popconfirm title="是否删除该公告？" confirm-button-text="确认" cancel-button-text="取消"
