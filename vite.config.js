@@ -10,6 +10,12 @@ import { fileURLToPath, URL } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // css: {
+  //   transformer: 'lightningcss',
+  //   lightningcss: {
+  //     errorRecovery: true, // 跳过未知伪元素/伪类，不中断构建
+  //   },
+  // },
   resolve: {
     alias: {
       // '@':resolve(__dirname,"./src"),

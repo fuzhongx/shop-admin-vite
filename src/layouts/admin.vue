@@ -30,6 +30,9 @@ import { KeepAlive } from 'vue';
 </script>
 
 <style>
+/* @media (max-width: 768px) {
+    .el-aside{width: 64px;}
+} */
 .el-aside {
     transition: all .2s;
 }

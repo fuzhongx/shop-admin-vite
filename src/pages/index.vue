@@ -2,7 +2,7 @@
   <div v-permission="['getStatistics1,GET']">
     <el-row :gutter="20" >
       <template v-if="panels.length == 0">
-        <el-col :span="6" :offset="0" v-for="i in 4" :key="i">
+        <el-col :lg="6" :md="6" :offset="0" v-for="i in 4" :key="i">
           <el-skeleton style="width: 100%;" animated loading>
             <template #template>
               <el-card shadow="hover" :body-style="{ padding: '20px' }">
@@ -28,8 +28,8 @@
     </el-row>
 
     <el-row :gutter="20">
-      <el-col :span="6" :offset="0" v-for="(item, index) in panels" :key="index">
-        <el-card shadow="hover" :body-style="{ padding: '20px' }">
+      <el-col :lg="6" :md="6" :offset="0" v-for="(item, index) in panels" :key="index">
+        <el-card shadow="hover">
           <template #header>
             <div class="f-subTitle">
               <span>{{ item.title }}</span>
@@ -55,10 +55,10 @@
     <indexNavs></indexNavs>
 
     <el-row :gutter="20">
-      <el-col :span="12" :offset="0">
+      <el-col  :lg="12" :md="12"  :offset="0">
         <IndexCharts v-permission="['getStatistics3,GET']"/>
       </el-col>
-      <el-col :span="12" :offset="0">
+      <el-col  :lg="12" :md="12" :offset="0">
         <IndexCard  title="店铺及商品提示" tip="店铺及商品提示" :btns="goods" v-permission="['getStatistics2,GET']"/>
         <IndexCard  title="交易提示" tip="需要立即处理的交易订单" :btns="order" class="mt-3" v-permission="['getStatistics2,GET']"/>
       </el-col>

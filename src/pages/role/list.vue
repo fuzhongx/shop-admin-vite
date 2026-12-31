@@ -4,7 +4,6 @@
             <!-- 刷新和新增 -->
             <ListHeader @create="handleCreateOpen" @refresh="getData"  :layout="['create','refresh']"  />
         </template>
-
         <el-table :data="tableData" stripe style="width: 100%"  height="420" v-loading="loading">
             <el-table-column prop="name" label="角色名称" align="center" width="200" />
             <el-table-column prop="desc" label="角色描述" align="center"  width="400"/>

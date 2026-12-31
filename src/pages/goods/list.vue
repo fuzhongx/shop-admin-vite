@@ -102,7 +102,7 @@
                     </template>
                 </el-table-column>
                 <el-table-column label="总库存" prop="stock" align="center" width="120" />
-                <el-table-column label="操作" align="center" width="250" fixed="right">
+                <el-table-column label="操作" align="center" width="200" fixed="right">
                     <template #default="{ row }">
                       
                         <div v-if="selectForm.tab != 'delete'">
@@ -198,7 +198,7 @@
 </template>
 <script setup>
 import { ref } from 'vue'
-import banners from './banners.vue'
+import banners from '@/pages/goods/banners.vue'
 import {toast} from '@/composables/util.js'
 
 import {

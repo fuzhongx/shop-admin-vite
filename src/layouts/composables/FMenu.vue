@@ -1,7 +1,7 @@
 <template>
     <div class="f-menu" :style="{ width: $store.state.asideWidth }">
         <el-menu :default-active="defaultActive" @select="SelectMenu"
-         class=" border-0" 
+         class="border-0" 
          unique-opened
          router 
          :collapse-transition="false"
@@ -68,6 +68,9 @@ let AsideMenus =computed(()=>store.state.menus)
 </script>
 
 <style scoped>
+@media (max-width:768px) {
+  
+}
 .f-menu {
     position: fixed;
     transition: all .2s;
